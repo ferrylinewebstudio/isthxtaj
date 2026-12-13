@@ -227,6 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="card">
       <form id="bf">
         <label>Session type<select id="stype" required><option value="">Choose one</option><option>Studio session</option><option>Mixing</option><option>Production / custom beat</option><option>Not sure yet</option></select></label>
+        <label id="mixk" class="hide">Mix<select id="mkind"><option value="Two track (instrumental + vocals), $60 + session time">Two track (instrumental + vocals): $60 + session time</option><option value="Stems (full track mix), $75 + session time">Stems (full track mix): $75 + session time</option></select></label>
         <label id="mixw" class="hide">Mixing type<select id="mtype"><option value="person">In person (sit in on the mix)</option><option value="deadline">Deadline (send stems, mixed by a date)</option></select></label>
         <div id="sched"><div class="row"><label>Date<input type="date" id="sdate" required></label><label>Start time<select id="stime" required><option value="">Pick a date first</option></select></label></div>
         <p class="hint" style="margin-top:8px">Available Mon&ndash;Fri 8&ndash;11 PM, Sat &amp; Sun 10 AM&ndash;11 PM.</p></div>
@@ -275,7 +276,7 @@ document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();c
     [...ln.options].forEach(o=>{o.disabled=+o.value>max;o.hidden=o.disabled});
     if(ln.selectedOptions[0].disabled)ln.value='1'}
   function mode(){const mix=st.value==='Mixing',dead=mix&&mt.value==='deadline';
-    $('mixw').classList.toggle('hide',!mix);$('sched').classList.toggle('hide',dead);$('lenw').classList.toggle('hide',dead);$('dlw').classList.toggle('hide',!dead);
+    $('mixw').classList.toggle('hide',!mix);$('mixk').classList.toggle('hide',!mix);$('sched').classList.toggle('hide',dead);$('lenw').classList.toggle('hide',dead);$('dlw').classList.toggle('hide',!dead);
     sd.required=tm.required=!dead;dl.required=dead}
   sd.addEventListener('change',times);tm.addEventListener('change',fitLen);st.addEventListener('change',mode);mt.addEventListener('change',mode);
   sd.addEventListener('input',times);mode()})();
