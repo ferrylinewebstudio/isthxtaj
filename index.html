@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>isthxtaj? | Music Producer &amp; Mixing Engineer</title>
 <style>
 :root{--bg:#0b0910;--bg2:#141019;--card:#1a1522;--line:rgba(255,255,255,.08);--p:#a084b7;--p2:#cbb8dc;--t:#f4f1fa;--m:#a59fb3}
@@ -110,7 +109,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
-<div class="preview">Concept preview made by Ferryline Web Studio for isthxtaj?. Not the official site yet. Booking form is a demo.</div>
 
 <header><div class="wrap nav">
   <a class="logo" href="#top"><img src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">isthxtaj?</a>
@@ -224,14 +222,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="row"><label>Your name<input required placeholder="Full name"></label><label>Phone or email<input required placeholder="How to reach you"></label></div>
         <label>Project details<textarea placeholder="What are you working on? Links to references or demos help."></textarea></label>
         <button class="btn" type="submit">Request Booking</button>
-        <div class="ok" id="ok">Preview only: this request isn't sent anywhere yet. On the live site it goes straight to isthxtaj?'s inbox. To book now, call or text (929) 379-6628 or email isthxtaj@gmail.com.</div>
+        <div class="ok" id="ok">Your email app should open with the request filled in. Hit send and isthxtaj? will confirm. If it didn't open, call or text (929) 379-6628 or email isthxtaj@gmail.com.</div>
       </form>
     </div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>&copy; isthxtaj? &middot; Music Producer | Mixing Engineer &middot; <a href="tel:+19293796628">(929) 379-6628</a> &middot; <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></span><span>Concept preview by Ferryline Web Studio</span></div></footer>
+<footer><div class="wrap"><span>&copy; isthxtaj? &middot; Music Producer | Mixing Engineer &middot; <a href="tel:+19293796628">(929) 379-6628</a> &middot; <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></span><span>Site by Ferryline Web Studio</span></div></footer>
 
 <div class="player" id="pl">
   <img id="art" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">
@@ -244,7 +242,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <script>
 const b=document.querySelector('.bars'),bars=[];for(let i=0;i<26;i++){const s=document.createElement('span');b.appendChild(s);bars.push(s)}
-document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,L=[];
+  f.querySelectorAll('label').forEach(l=>{if(l.closest('.hide'))return;const el=l.querySelector('input,select,textarea');if(!el||!el.value)return;
+    const v=el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value;L.push(l.firstChild.textContent.trim()+': '+v)});
+  location.href='mailto:isthxtaj@gmail.com?subject='+encodeURIComponent('Booking request')+'&body='+encodeURIComponent(L.join('\n'));
+  document.getElementById('ok').style.display='block'});
 // Booking rules: Mon-Fri 8-11 PM, Sat & Sun 10 AM-11 PM. Mixing can be in person or by deadline.
 (function(){
   const $=id=>document.getElementById(id),st=$('stype'),mt=$('mtype'),sd=$('sdate'),tm=$('stime'),ln=$('slen'),dl=$('dl');
