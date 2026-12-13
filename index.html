@@ -47,11 +47,10 @@ section{padding:90px 0}
 main,footer{position:relative;z-index:1}
 body{position:relative}
 #stars{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
-#stars img{position:absolute;left:0;top:0;user-select:none;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-#stars img.g{filter:drop-shadow(0 0 6px rgba(160,132,183,.45))}
-#stars img.tw{animation:tw 3.2s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:var(--o)}to{opacity:calc(var(--o)*.45)}}
-@media (prefers-reduced-motion:reduce){#stars img.tw{animation:none}}
+#stars{contain:layout paint}
+#stars .ch{position:absolute;left:0;width:100%;content-visibility:auto;contain:strict}
+#stars img{position:absolute;left:0;top:0;user-select:none;pointer-events:none}
+#stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .eyebrow{color:var(--p2);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
@@ -132,7 +131,7 @@ textarea{min-height:100px;resize:vertical}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--m);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:rgba(20,16,25,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:#141019;border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .player img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px}
 .player .meta{flex:1;min-width:0;display:grid;gap:2px}
 .player .meta b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -178,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <img class="avatar" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="isthxtaj? logo">
     <h1>isthxtaj?</h1>
     <div class="role">Music Producer &middot; Mixing Engineer</div>
-    <p>Production, mixing and type beats. Hear the work below, then lock in your studio session.</p>
+    <p>Hear the work below &amp; lock in your studio session today.</p>
     <div class="actions"><a class="btn" href="#book">Book a Studio Session</a><a class="btn ghost" href="#music">Listen</a></div>
     <div class="socials">
       <a href="https://open.spotify.com/artist/2JPbz9aowML7n8Ctz76GJ1" target="_blank" rel="noopener">Spotify</a>
@@ -359,39 +358,44 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
       s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
-// Purple question-mark "stars" spread down the whole page. They are placed once and scroll natively with the page,
-// so scrolling stays as smooth as a page without them. Only the marks near the cursor/finger move (via CSS transitions).
+// Purple question-mark "stars" spread down the whole page, drawn once in page-height chunks.
+// Chunks off screen are skipped by the browser, and nothing animates while you scroll, so scrolling stays smooth.
+// Only marks near the cursor/finger slide away (CSS transition), then settle back.
 (function(){
   const box=document.getElementById('stars');
   let S=[],grid=new Map(),W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
-  const G=200,key=(gx,gy)=>gx+','+gy;
+  const G=200,CH=1200,key=(gx,gy)=>gx+','+gy;
   function size(){W=document.documentElement.clientWidth;H=Math.max(document.body.scrollHeight,innerHeight);box.style.height=H+'px'}
-  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.y+dy).toFixed(1)}px) rotate(${s.r}deg)`}
-  function build(){size();const f=document.createDocumentFragment();S=[];grid=new Map();pushed.clear();
+  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.ly+dy).toFixed(1)}px) rotate(${s.r}deg)`}
+  function build(){size();S=[];grid=new Map();pushed.clear();
+    const chunks=[],nc=Math.ceil(H/CH);
+    for(let c=0;c<nc;c++){const d=document.createElement('div');d.className='ch';d.style.top=c*CH+'px';d.style.height=Math.min(CH,H-c*CH)+'px';chunks.push(d)}
     const per=W<760?34:60,N=Math.round(per*H/innerHeight);
-    for(let i=0;i<N;i++){const im=new Image();im.src='qm.svg';im.alt='';im.decoding='async';
-      const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58),o=.16+z*.34;
-      const st={el:im,x:Math.random()*(W-w),y:Math.random()*(H-w),w,r:Math.random()*50-25};
-      im.style.width=w+'px';im.style.opacity=o;im.style.setProperty('--o',o);
-      if(w>40)im.classList.add('g');if(Math.random()<.18){im.classList.add('tw');im.style.animationDelay=(-Math.random()*6).toFixed(2)+'s'}
-      place(st,0,0);f.appendChild(im);S.push(st);
-      const k=key(Math.floor((st.x+w/2)/G),Math.floor((st.y+w/2)/G));(grid.get(k)||grid.set(k,[]).get(k)).push(st)}
-    box.replaceChildren(f)}
+    for(let i=0;i<N;i++){const im=new Image();
+      const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58),g=w>40;
+      im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
+      const y=Math.random()*(H-w),c=Math.min(nc-1,Math.floor(y/CH));
+      const st={el:im,x:Math.random()*(W-w),y,ly:y-c*CH,w:g?w*1.13:w,r:Math.random()*50-25};
+      im.style.width=st.w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
+      place(st,0,0);chunks[c].appendChild(im);S.push(st);
+      const k=key(Math.floor((st.x+w/2)/G),Math.floor((y+w/2)/G));(grid.get(k)||grid.set(k,[]).get(k)).push(st)}
+    box.replaceChildren(...chunks)}
   build();let lw=W,lh=H;
   new ResizeObserver(()=>{const w=document.documentElement.clientWidth,h=document.body.scrollHeight;
     if(Math.abs(w-lw)>80||Math.abs(h-lh)>200){lw=w;lh=h;build()}}).observe(document.body);
-  function update(){pend=false;const near=new Set(),R0=200;
+  function update(){pend=false;const near=new Set();
     const gx=Math.floor(px/G),gy=Math.floor(py/G);
     for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=grid.get(key(gx+a,gy+b));if(!c)continue;
-      for(const s of c){const vx=s.x+s.w/2-px,vy=s.y+s.w/2-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr||d>R0+90)continue;
-        const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);place(s,vx/d*k,vy/d*k);near.add(s)}}
-    for(const s of pushed)if(!near.has(s))place(s,0,0);pushed=near}
+      for(const s of c){const vx=s.x+s.w/2-px,vy=s.y+s.w/2-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr)continue;
+        const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);s.el.classList.add('mv');place(s,vx/d*k,vy/d*k);near.add(s)}}
+    for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!near.has(s))e.classList.remove('mv')},500)}
+    pushed=near}
   const mv=(x,y)=>{px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv(e.clientX,e.clientY)},{passive:true});
   addEventListener('touchstart',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
-  addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
   const off=()=>{px=py=-1e5;if(!pend){pend=true;requestAnimationFrame(update)}};
-  addEventListener('touchend',off,{passive:true});document.addEventListener('mouseleave',off);
+  addEventListener('touchend',off,{passive:true});addEventListener('scroll',()=>{if(pushed.size&&matchMedia('(pointer:coarse)').matches)off()},{passive:true});
+  document.addEventListener('mouseleave',off);
 })();
 </script>
 </body>
