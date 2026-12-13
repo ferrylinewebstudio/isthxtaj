@@ -47,7 +47,8 @@ section{padding:90px 0}
 main,footer{position:relative;z-index:1}
 body{position:relative}
 #stars{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
-#stars img{position:absolute;left:0;top:0;will-change:transform;user-select:none;filter:drop-shadow(0 0 6px rgba(160,132,183,.45))}
+#stars img{position:absolute;left:0;top:0;will-change:transform,opacity;user-select:none}
+#stars img.g{filter:drop-shadow(0 0 6px rgba(160,132,183,.45))}
 .eyebrow{color:var(--p2);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
@@ -362,11 +363,11 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
   const S=[];let mx=-9999,my=-9999,W=0,H=0;
   function size(){W=document.documentElement.clientWidth;H=Math.max(document.body.scrollHeight,innerHeight);box.style.height=H+'px'}
   function build(){size();box.innerHTML='';S.length=0;
-    const per=W<760?11:20,N=Math.round(per*H/innerHeight);
+    const per=W<760?34:60,N=Math.round(per*H/innerHeight);
     for(let i=0;i<N;i++){const im=new Image();im.src='qm.svg';im.alt='';im.decoding='async';
       const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58);
       const st={el:im,x:Math.random(),y:Math.random(),w,par:z*.12,r:Math.random()*50-25,o:.16+z*.34,ph:Math.random()*6.28,sp:.4+Math.random()*.8,dx:0,dy:0};
-      im.style.width=w+'px';im.style.opacity=st.o;box.appendChild(im);S.push(st)}}
+      im.style.width=w+'px';im.style.opacity=st.o;if(w>40)im.className='g';box.appendChild(im);S.push(st)}}
   build();let lw=W;
   new ResizeObserver(()=>{const oldW=W;size();if(Math.abs(W-lw)>80){lw=W;build()}}).observe(document.body);
   const mv=(x,y)=>{mx=x;my=y};
