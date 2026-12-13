@@ -47,8 +47,11 @@ section{padding:90px 0}
 main,footer{position:relative;z-index:1}
 body{position:relative}
 #stars{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
-#stars img{position:absolute;left:0;top:0;will-change:transform,opacity;user-select:none}
+#stars img{position:absolute;left:0;top:0;user-select:none;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 #stars img.g{filter:drop-shadow(0 0 6px rgba(160,132,183,.45))}
+#stars img.tw{animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:var(--o)}to{opacity:calc(var(--o)*.45)}}
+@media (prefers-reduced-motion:reduce){#stars img.tw{animation:none}}
 .eyebrow{color:var(--p2);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
@@ -356,34 +359,39 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
       s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
-// Purple question-mark "stars" spread down the whole page. They scroll natively with the page (smooth on phones),
-// add a gentle depth drift, and get pushed out of the way by the cursor or finger.
+// Purple question-mark "stars" spread down the whole page. They are placed once and scroll natively with the page,
+// so scrolling stays as smooth as a page without them. Only the marks near the cursor/finger move (via CSS transitions).
 (function(){
-  const box=document.getElementById('stars'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const S=[];let mx=-9999,my=-9999,W=0,H=0;
+  const box=document.getElementById('stars');
+  let S=[],grid=new Map(),W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
+  const G=200,key=(gx,gy)=>gx+','+gy;
   function size(){W=document.documentElement.clientWidth;H=Math.max(document.body.scrollHeight,innerHeight);box.style.height=H+'px'}
-  function build(){size();box.innerHTML='';S.length=0;
+  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.y+dy).toFixed(1)}px) rotate(${s.r}deg)`}
+  function build(){size();const f=document.createDocumentFragment();S=[];grid=new Map();pushed.clear();
     const per=W<760?34:60,N=Math.round(per*H/innerHeight);
     for(let i=0;i<N;i++){const im=new Image();im.src='qm.svg';im.alt='';im.decoding='async';
-      const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58);
-      const st={el:im,x:Math.random(),y:Math.random(),w,par:z*.12,r:Math.random()*50-25,o:.16+z*.34,ph:Math.random()*6.28,sp:.4+Math.random()*.8,dx:0,dy:0};
-      im.style.width=w+'px';im.style.opacity=st.o;if(w>40)im.className='g';box.appendChild(im);S.push(st)}}
-  build();let lw=W;
-  new ResizeObserver(()=>{const oldW=W;size();if(Math.abs(W-lw)>80){lw=W;build()}}).observe(document.body);
-  const mv=(x,y)=>{mx=x;my=y};
-  addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});
+      const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58),o=.16+z*.34;
+      const st={el:im,x:Math.random()*(W-w),y:Math.random()*(H-w),w,r:Math.random()*50-25};
+      im.style.width=w+'px';im.style.opacity=o;im.style.setProperty('--o',o);
+      if(w>40)im.classList.add('g');if(Math.random()<.18){im.classList.add('tw');im.style.animationDelay=(-Math.random()*6).toFixed(2)+'s'}
+      place(st,0,0);f.appendChild(im);S.push(st);
+      const k=key(Math.floor((st.x+w/2)/G),Math.floor((st.y+w/2)/G));(grid.get(k)||grid.set(k,[]).get(k)).push(st)}
+    box.replaceChildren(f)}
+  build();let lw=W,lh=H;
+  new ResizeObserver(()=>{const w=document.documentElement.clientWidth,h=document.body.scrollHeight;
+    if(Math.abs(w-lw)>80||Math.abs(h-lh)>200){lw=w;lh=h;build()}}).observe(document.body);
+  function update(){pend=false;const near=new Set(),R0=200;
+    const gx=Math.floor(px/G),gy=Math.floor(py/G);
+    for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=grid.get(key(gx+a,gy+b));if(!c)continue;
+      for(const s of c){const vx=s.x+s.w/2-px,vy=s.y+s.w/2-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr||d>R0+90)continue;
+        const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);place(s,vx/d*k,vy/d*k);near.add(s)}}
+    for(const s of pushed)if(!near.has(s))place(s,0,0);pushed=near}
+  const mv=(x,y)=>{px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv(e.clientX,e.clientY)},{passive:true});
+  addEventListener('touchstart',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
   addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
-  addEventListener('touchend',()=>mv(-9999,-9999),{passive:true});
-  document.addEventListener('mouseleave',()=>mv(-9999,-9999));
-  (function f(){const t=performance.now()/1000,sy=scrollY,vh=innerHeight,cx0=mx,cy0=my+sy;
-    for(const s of S){const by=s.y*H;if(by<sy-300||by>sy+vh+300)continue; // only animate what's on screen
-      const bx=s.x*W,fx=still?0:Math.sin(t*s.sp+s.ph)*6,fy=still?0:Math.cos(t*s.sp*.8+s.ph)*6,py=still?0:(sy+vh/2-by)*s.par;
-      const cx=bx+fx+s.w/2,cy=by+fy+py+s.w/2,vx=cx-cx0,vy=cy-cy0,d=Math.hypot(vx,vy)||1,Rr=150+s.w*1.5;
-      let tx=0,ty=0;if(d<Rr){const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);tx=vx/d*k;ty=vy/d*k}
-      s.dx+=(tx-s.dx)*.12;s.dy+=(ty-s.dy)*.12;
-      const tw=still?1:.75+.25*Math.sin(t*s.sp*1.7+s.ph*2);
-      s.el.style.transform=`translate3d(${(bx+fx+s.dx).toFixed(1)}px,${(by+fy+py+s.dy).toFixed(1)}px,0) rotate(${s.r}deg)`;s.el.style.opacity=(s.o*tw).toFixed(3)}
-    requestAnimationFrame(f)})();
+  const off=()=>{px=py=-1e5;if(!pend){pend=true;requestAnimationFrame(update)}};
+  addEventListener('touchend',off,{passive:true});document.addEventListener('mouseleave',off);
 })();
 </script>
 </body>
