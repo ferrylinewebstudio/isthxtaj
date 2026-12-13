@@ -60,7 +60,10 @@ h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:1
 .hint{font-size:12.5px;color:var(--m)}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:36px}
 .lists .card{padding:0;overflow:hidden}
-.lists h3{padding:18px 20px 0}
+.lists h3{padding:0}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 20px 0}
+.lh a{color:var(--p2);text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap}
+.lh a:hover{color:var(--t)}
 .lists p{padding:0 20px 14px;color:var(--m);font-size:14.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
 .services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
@@ -186,8 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <h2>Produced &amp; mixed by isthxtaj?</h2>
   <p class="lead">Records he's produced and mixed.</p>
   <div class="lists">
-    <div class="card"><h3>Produced by isthxtaj?</h3><p>Beats and production credits.</p><div class="tl" data-list="produced"></div></div>
-    <div class="card"><h3>Mixed by isthxtaj?</h3><p>Mixing credits.</p><div class="tl" data-list="mixed"></div></div>
+    <div class="card"><div class="lh"><h3>Produced by isthxtaj?</h3><a href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div><p>Beats and production credits.</p><div class="tl" data-list="produced"></div></div>
+    <div class="card"><div class="lh"><h3>Mixed by isthxtaj?</h3><a href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div><p>Mixing credits.</p><div class="tl" data-list="mixed"></div></div>
   </div>
 </div></section>
 
@@ -250,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>&copy; isthxtaj? &middot; Music Producer | Mixing Engineer &middot; <a href="tel:+19293796628">(929) 379-6628</a> &middot; <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></span><span>Site by Ferryline Web Studio</span></div></footer>
+<footer><div class="wrap"><span>&copy; isthxtaj? &middot; Music Producer | Mixing Engineer &middot; <a href="tel:+19293796628">(929) 379-6628</a> &middot; <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></span><span>Site by Ferryline Web Studio &middot; <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span></div></footer>
 
 <div class="player" id="pl">
   <img id="art" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">
@@ -295,7 +298,7 @@ let queue=LISTS.latest,qi=0,ctx=null,an=null,freq=null;
 const cur=()=>DB[queue[qi]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('[data-list]').forEach(el=>{const L=el.dataset.list;
-  el.innerHTML=LISTS[L].map((id,i)=>{const t=DB[id];return `<div class="tr" data-l="${L}" data-i="${i}" data-id="${id}"><img src="${t.art}" alt="" loading="lazy"><div class="n"><b>${esc(t.n)}</b><small>${esc(t.a)} &middot; <a href="${t.url}" target="_blank" rel="noopener">Apple Music &#8599;</a></small></div><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div>`}).join('')});
+  el.innerHTML=LISTS[L].map((id,i)=>{const t=DB[id];return `<div class="tr" data-l="${L}" data-i="${i}" data-id="${id}"><img src="${t.art}" alt="" loading="lazy"><div class="n"><b>${esc(t.n)}</b><small>${esc(t.a)}${L==="latest"?` &middot; <a href="${t.url}" target="_blank" rel="noopener">Apple Music &#8599;</a>`:""}</small></div><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div>`}).join('')});
 document.getElementById('scf').onclick=()=>{const i=LISTS.latest.indexOf(6783022407);if(queue===LISTS.latest&&qi===i&&!au.paused){au.pause();return}queue=LISTS.latest;qi=i;if(!au.src.includes(cur().src.slice(-30)))load();show();play()};
 document.addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r||e.target.closest('a'))return;
   const L=LISTS[r.dataset.l],i=+r.dataset.i;
