@@ -67,6 +67,14 @@ h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:1
 .services .card{padding:22px 18px}
 .services h3{font-size:20px;margin-bottom:6px}
 .services p{color:var(--m);font-size:15px}
+.rate{margin-top:12px;display:grid;gap:2px;font-size:14px}
+.rate span{color:var(--t);font-weight:600}.rate small{color:var(--m);font-weight:400}
+.rate b{color:var(--p2)}
+.inc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.inc summary{cursor:pointer;color:var(--p2);font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.inc summary::-webkit-details-marker{display:none}
+.inc summary:after{content:"+";font-size:18px;line-height:1}.inc[open] summary:after{content:"\2212"}
+.inc ol{margin:8px 0 0 18px;color:var(--m);display:grid;gap:4px}
 .price{margin-top:14px;font-weight:700;color:var(--p2);font-size:14px}
 .book{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:36px;align-items:start}
 form{display:grid;gap:12px}
@@ -160,8 +168,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="eyebrow">Listen</div>
   <h2>On SoundCloud</h2>
   <p class="lead">Beats, remixes, and works in progress straight from the studio.</p>
-  <div class="sc"><iframe id="scw" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/isthatreallyaj&amp;color=%23a084b7&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=true" title="isthxtaj? on SoundCloud"></iframe></div>
   <div class="yt">
+    <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>Listen on SoundCloud</h3><small>Beats, remixes &amp; works in progress &rarr;</small></div></a>
     <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>isthxtaj?</h3><small>Follow on SoundCloud &rarr;</small></div></a>
   </div>
 </div></section>
@@ -169,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="credits"><div class="wrap">
   <div class="eyebrow">Credits</div>
   <h2>Produced &amp; mixed by isthxtaj?</h2>
-  <p class="lead">Records he's produced and mixed. Tap any song to preview it.</p>
+  <p class="lead">Records he's produced and mixed.</p>
   <div class="lists">
     <div class="card"><h3>Produced by isthxtaj?</h3><p>Beats and production credits.</p><div class="tl" data-list="produced"></div></div>
     <div class="card"><h3>Mixed by isthxtaj?</h3><p>Mixing credits.</p><div class="tl" data-list="mixed"></div></div>
@@ -180,9 +188,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="eyebrow">Services</div>
   <h2>What you can book</h2>
   <div class="services">
-    <div class="card"><h3>Studio Session</h3><p>Record with isthxtaj? running the session.</p><div class="price">Rate: set by isthxtaj?</div></div>
-    <div class="card"><h3>Mixing</h3><p>Send your stems and get your record mixed.</p><div class="price">Rate: set by isthxtaj?</div></div>
-    <div class="card"><h3>Production</h3><p>A custom beat tailored to your liking. Work with isthxtaj? on bringing your vision to life.</p><div class="price">Rate: set by isthxtaj?</div></div>
+    <div class="card"><h3>Studio Session</h3><p>Record with isthxtaj? running the session.</p><div class="price">$50 / hour</div></div>
+    <div class="card"><h3>Mixing</h3><p>Send your stems and get your record mixed.</p><div class="rate"><span>Two track <small>(instrumental + vocals)</small></span><b>$60 + session time</b></div><div class="rate"><span>Stems <small>(full track mix)</small></span><b>$75 + session time</b></div></div>
+    <div class="card"><h3>Production</h3><p>A custom beat tailored to your liking. Work with isthxtaj? on bringing your vision to life.</p><div class="price">$275 + session time</div><details class="inc"><summary>What&rsquo;s included</summary><ol><li>Ideas / brainstorming</li><li>Beat production</li><li>Recording / tracking</li><li>Mix &amp; master</li></ol></details></div>
     <div class="card"><h3>YouTube</h3><p>Check out mixing tutorials, track breakdowns, and music videos on the main channel.</p><div class="price"><a href="https://www.youtube.com/@isthxtaj" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div></div>
     <div class="card"><h3>Type Beats</h3><p>Hundreds of ready-made beats to choose from.</p><div class="price"><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Browse beats &rarr;</a></div></div>
   </div>
@@ -243,7 +251,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <button id="nx" aria-label="Next song">&#9197;</button>
   <button id="mn" aria-label="Minimize player">&ndash;</button>
 </div>
-<script src="https://w.soundcloud.com/player/api.js"></script>
 <audio id="au" crossorigin="anonymous" preload="none"></audio>
 
 <script>
@@ -276,7 +283,7 @@ document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();c
 const DB={"1525040070": {"n": "Puppeteer", "a": "Rellz Hundo", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d0/cf/ec/d0cfeca9-24ab-cd1b-bb27-2983193577ce/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/5a/e1/44/5ae1449c-cd08-84e7-7f69-a453e7166b00/mzaf_15135374825394113172.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1525040070"}, "1588798575": {"n": "Cartier Bezel", "a": "ohtrapstar", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7a/29/ae/7a29aeee-4d3d-ca7c-3b04-0ac8f9700d3a/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/83/d0/84/83d08475-eabe-a3a4-ab66-a32e4800fb9f/mzaf_10424460228762610187.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1588798575"}, "1631594050": {"n": "All I Ask For", "a": "Xomaze & Charel Zeitoune", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/22/39/3e223983-5df6-cfb7-b6a5-c2d095b32f3c/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/e8/08/8b/e8088b80-0e19-5484-223f-147bd8cd3e5f/mzaf_6405781347453792631.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1631594050"}, "1664257832": {"n": "¡ Bienvenidos !", "a": "Traudi Lacunza", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7c/00/78/7c007821-4a4d-a2e9-6d3a-7f309f199d9e/859769448963_cover.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/2e/b9/2a2eb952-7fad-6a33-82ea-74f99001f2bf/mzaf_4753896543124921800.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1664257832"}, "1693549532": {"n": "Wya? (feat. Nwk Mike)", "a": "Traudi Lacunza", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/32/19/f8/3219f860-5f0e-38db-cda4-27e36109b852/859775052857_cover.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1b/ce/f8/1bcef8dd-c96b-18b9-93c5-7423540a5a17/mzaf_7954457683131482186.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1693549532"}, "1855176726": {"n": "just a test", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/9d/0e/039d0e66-1a26-b166-8550-699013551c6d/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/e9/cb/16e9cb29-1db1-f035-c1b3-1dad37efed62/mzaf_203117258139162577.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1855176726"}, "1860501602": {"n": "bliss", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ff/13/62/ff1362e9-ddd6-ac29-79d4-3c26800fe527/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/ca/81/8aca818b-63f2-ec17-7c2f-d86ad1e5a43a/mzaf_10401196634221954971.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1860501602"}, "1871965183": {"n": "reflexion", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/82/2d/7c822d1c-40fd-461c-0ff0-f073dad127cb/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/f5/e0/8cf5e0dd-64cc-3e27-aae7-d496536e945f/mzaf_1730684108655613393.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1871965183"}, "1876068965": {"n": "onetwentysix", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/06/5f/19065f59-6026-bf2e-ca09-701c192b3451/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/f9/e8/d9f9e807-3281-2785-a897-265fd24c55b0/mzaf_7125949931002203643.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1876068965"}, "1887275185": {"n": "bubbles", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/7b/a2/db7ba292-e646-9037-e26a-d4b96e44d9f3/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/a6/de/27a6dec6-fb08-1772-980c-766fc6a7456f/mzaf_17028616107871457958.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1887275185"}, "6783022407": {"n": "spacecreator", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/7f/ec/9b7fec29-2388-2fb4-8129-6032d8c29dd1/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/3b/84/1e3b847b-c82e-1ddc-5646-c9399803076c/mzaf_12379067952841566616.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6783022407"}, "6803012037": {"n": "There Was A Man In Edo", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/69/16/b76916cd-8f85-a2c3-4875-83852af0787e/mzaf_8185927643694795226.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012037"}, "6803012046": {"n": "Johnie (Jyu Autotune)", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/d1/80/88d180a8-2a47-7fb7-58b4-4035e8509539/mzaf_15832761945675620299.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012046"}, "6803012049": {"n": "Tuscon Freak", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/a8/3a/19a83a61-8963-7187-c80c-dd349f3abf89/mzaf_6788617060096316081.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012049"}, "6803012051": {"n": "Fault:Vote", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/2c/ff/442cffc5-1ad3-b5e9-1312-5374e1ffa520/mzaf_6338008989963966299.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012051"}, "6803012052": {"n": "Into The Hour", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/fd/70/5afd707d-9786-e600-1ce5-79adab156334/mzaf_5085420636456939130.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012052"}, "6799927150": {"n": "E YÉ", "a": "OSÁ & Larz", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/20/1d/a9201d3e-04eb-644a-f7ee-9e5c3e904583/885288242065.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/c8/39/6ec83939-ff4f-89d8-21bb-682bf180554f/mzaf_4631157426035312867.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6799927150"}, "6799927154": {"n": "PARTÉ", "a": "OSÁ, Gidiboybenjy & Meday", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/20/1d/a9201d3e-04eb-644a-f7ee-9e5c3e904583/885288242065.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/92/db/ac/92dbac1b-d369-85fd-012a-95f9de9ca56a/mzaf_1292738382929218504.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6799927154"}},LISTS={"latest": [6783022407, 1876068965, 1887275185, 1855176726, 1871965183, 1860501602], "produced": [1525040070, 1588798575, 1631594050, 1664257832, 1693549532, 1855176726, 1860501602, 1871965183, 1876068965, 1887275185, 6783022407, 6803012037], "mixed": [6803012037, 6803012046, 6803012049, 6803012051, 6803012052, 6799927150, 6799927154]};
 const au=document.getElementById('au'),pp=document.getElementById('pp'),pl=document.getElementById('pl');
 const tt=document.getElementById('tt'),ar=document.getElementById('ar'),art=document.getElementById('art'),am=document.getElementById('am'),pf=document.getElementById('pf');
-let queue=LISTS.latest,qi=0,ctx=null,an=null,freq=null,scOn=false,sc=null;
+let queue=LISTS.latest,qi=0,ctx=null,an=null,freq=null;
 const cur=()=>DB[queue[qi]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('[data-list]').forEach(el=>{const L=el.dataset.list;
@@ -295,33 +302,23 @@ fetch('https://itunes.apple.com/lookup?id='+Object.keys(DB).join(',')+'&country=
   if(au.paused&&!au.currentTime)au.src=cur().src}).catch(()=>{});
 load();
 function ensureAudio(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  ctx=new C();an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;freq=new Uint8Array(an.frequencyBinCount);
+  ctx=new C();an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.6;freq=new Uint8Array(an.frequencyBinCount);
   ctx.createMediaElementSource(au).connect(an);an.connect(ctx.destination)}
 function play(){ensureAudio();if(ctx&&ctx.state==='suspended')ctx.resume();au.play().catch(()=>{})}
 const next=()=>{qi=(qi+1)%queue.length;load();play()};
 pp.onclick=()=>au.paused?play():au.pause();
 document.getElementById('nx').onclick=next;
 document.getElementById('mn').onclick=function(){pl.classList.toggle('min');this.innerHTML=pl.classList.contains('min')?'&#9835;':'&ndash;'};
-au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause');b.classList.remove('idle');if(sc&&scOn)sc.pause();mark()});
-au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');if(!scOn){b.classList.add('idle');bars.forEach(s=>s.style.height='8%')}mark()});
+au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause');b.classList.remove('idle');mark()});
+au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');bars.forEach(s=>s.style.height='8%');mark()});
 au.addEventListener('ended',next);
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
-// SoundCloud plays inside its own frame, which the browser won't let us analyse, so the bars follow its play state with a live-style motion.
-try{const f=document.getElementById('scw');const hook=()=>{if(!window.SC)return;sc=SC.Widget(f);
-  sc.bind(SC.Widget.Events.PLAY,()=>{scOn=true;au.pause();b.classList.remove('idle')});
-  const stop=()=>{scOn=false;if(au.paused){b.classList.add('idle');bars.forEach(s=>s.style.height='8%')}};
-  sc.bind(SC.Widget.Events.PAUSE,stop);sc.bind(SC.Widget.Events.FINISH,stop)};
-  window.SC?hook():window.addEventListener('load',hook)}catch(e){}
-const ph=[];bars.forEach(()=>ph.push(Math.random()*6.28));
 // Map 26 bars across ~40 Hz-11 kHz on a log scale, so the low end spreads over more bars.
 const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/bars.length));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
 (function tick(){
   if(an&&!au.paused){an.getByteFrequencyData(freq);
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
       s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
-  else if(scOn){const t=performance.now()/1000,beat=Math.pow(Math.max(0,Math.sin(t*Math.PI*2.2)),6),x=bars.length;
-    bars.forEach((s,i)=>{const lo=1-i/x,v=.25+.35*(.5+.5*Math.sin(t*(2+i*.37)+ph[i]))*(.6+.4*Math.sin(t*.9+i))+beat*.5*lo*lo;
-      s.style.height=Math.round(6+86*Math.min(1,v*(.55+.45*lo)))+'%'})}
   requestAnimationFrame(tick)})();
 </script>
 </body>
