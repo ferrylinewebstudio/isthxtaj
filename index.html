@@ -39,6 +39,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.85);backdrop-fi
 .socials a{font-size:13px;text-decoration:none;color:var(--m);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.03)}
 .socials a:hover{color:var(--t);border-color:var(--p)}
 section{padding:90px 0}
+main,footer{position:relative;z-index:1}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#stars img{position:absolute;left:0;top:0;will-change:transform;user-select:none;filter:drop-shadow(0 0 6px rgba(160,132,183,.45))}
 .eyebrow{color:var(--p2);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
@@ -157,6 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <a class="btn sm" href="#book">Book a Session</a>
 </div></header>
 
+<div id="stars" aria-hidden="true"></div>
 <main id="top">
 <section class="hero">
   <div class="bars idle" aria-hidden="true"></div>
@@ -184,7 +188,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="tracks" data-list="latest"></div>
 </div></section>
 
-<section id="soundcloud" style="background:var(--bg2)"><div class="wrap">
+<section id="soundcloud" style="background:rgba(20,16,25,.6)"><div class="wrap">
   <div class="eyebrow">Listen</div>
   <h2>On SoundCloud</h2>
   <p class="lead">Beats, remixes, and works in progress straight from the studio.</p>
@@ -207,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="services" style="background:var(--bg2)"><div class="wrap">
+<section id="services" style="background:rgba(20,16,25,.6)"><div class="wrap">
   <div class="eyebrow">Services</div>
   <h2>What you can book</h2>
   <div class="services">
@@ -233,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="book" style="background:var(--bg2)"><div class="wrap">
+<section id="book" style="background:rgba(20,16,25,.6)"><div class="wrap">
   <div class="eyebrow">Booking</div>
   <h2>Book a studio session</h2>
   <p class="lead">Pick what you need and when. You'll get a confirmation once your time is locked in.</p>
@@ -345,6 +349,27 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
       s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
+// Purple question-mark "stars": scattered in different sizes, they drift and get pushed out of the way by the cursor or finger.
+(function(){
+  const box=document.getElementById('stars'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N=innerWidth<760?26:46,S=[];let mx=-9999,my=-9999;
+  for(let i=0;i<N;i++){const im=new Image();im.src='qm.svg';im.alt='';
+    const z=Math.pow(Math.random(),1.8),w=12+z*58;
+    const st={el:im,x:Math.random(),y:Math.random(),w,dx:0,dy:0,r:Math.random()*50-25,o:.14+(1-z)*.12+z*.3,ph:Math.random()*6.28,sp:.4+Math.random()*.8};
+    im.style.width=w+'px';im.style.opacity=st.o;box.appendChild(im);S.push(st)}
+  const mv=(x,y)=>{mx=x;my=y};
+  addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
+  addEventListener('pointerleave',()=>mv(-9999,-9999));document.addEventListener('mouseleave',()=>mv(-9999,-9999));
+  (function f(){const W=innerWidth,H=innerHeight,t=performance.now()/1000;
+    S.forEach(s=>{const bx=s.x*W,by=s.y*H,fx=still?0:Math.sin(t*s.sp+s.ph)*6,fy=still?0:Math.cos(t*s.sp*.8+s.ph)*6;
+      const cx=bx+fx+s.w/2,cy=by+fy+s.w/2,vx=cx-mx,vy=cy-my,d=Math.hypot(vx,vy)||1,R=150+s.w*1.5;
+      let tx=0,ty=0;if(d<R){const k=Math.pow(1-d/R,1.6)*(60+(70-s.w)*1.1);tx=vx/d*k;ty=vy/d*k}
+      s.dx+=(tx-s.dx)*.12;s.dy+=(ty-s.dy)*.12;
+      const tw=still?1:.75+.25*Math.sin(t*s.sp*1.7+s.ph*2);
+      s.el.style.transform=`translate(${bx+fx+s.dx}px,${by+fy+s.dy}px) rotate(${s.r}deg)`;s.el.style.opacity=(s.o*tw).toFixed(3)});
+    requestAnimationFrame(f)})();
+})();
 </script>
 </body>
 </html>
