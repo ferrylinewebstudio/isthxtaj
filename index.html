@@ -12,9 +12,9 @@
 <link rel="icon" href="qm.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--fd:"Syne","Familjen Grotesk",sans-serif;--fm:"Space Mono",ui-monospace,monospace;--bg:#0b0910;--bg2:#141019;--card:#1a1522;--line:rgba(255,255,255,.08);--p:#a084b7;--p2:#cbb8dc;--t:#f4f1fa;--m:#a59fb3}
+:root{color-scheme:dark;--fd:"Unbounded","Familjen Grotesk",sans-serif;--fm:"Space Mono",ui-monospace,monospace;--bg:#0b0910;--bg2:#141019;--card:#1a1522;--line:rgba(255,255,255,.08);--p:#a084b7;--p2:#cbb8dc;--t:#f4f1fa;--m:#a59fb3}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Familjen Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:110px}
@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 @keyframes eq{0%,100%{height:15%}50%{height:90%}}
 .hero .inner{position:relative}
 .avatar{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 6px rgba(160,132,183,.25),0 20px 60px rgba(160,132,183,.4)}
-.hero h1{font-size:clamp(46px,9vw,100px);letter-spacing:-.02em;font-weight:800;line-height:1;margin:26px 0 12px}
+.hero h1{font-size:clamp(40px,8.2vw,88px);letter-spacing:-.03em;font-weight:700;line-height:1.08;line-height:1;margin:26px 0 12px}
 .role{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--p2);font-weight:700}
 .hero p{color:var(--m);max-width:520px;margin:18px auto 0;font-size:17px}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
@@ -47,9 +47,9 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .socials a{font-size:13px;text-decoration:none;color:var(--m);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.03)}
 .socials a:hover{color:var(--t);border-color:var(--p)}
 section{padding:90px 0}
-/* Type system: Syne = display, Familjen Grotesk = body, Space Mono = labels / details (studio-gear feel) */
+/* Type system: Unbounded = display, Familjen Grotesk = body, Space Mono = labels / details (studio-gear feel) */
 h1,h2,h3,.logo,.scall b{font-family:var(--fd)}
-h3{font-weight:700;letter-spacing:-.01em}
+h3{font-weight:600;letter-spacing:-.01em;font-size:18px}
 .eyebrow,.role,.links a,.socials a,.price,.rate b,.tr small,.player .meta small,.hint,footer,.steps b,label,.inc summary,.yt small,.lh a,.btn.sm{font-family:var(--fm)}
 .links a,.socials a{font-size:12.5px;letter-spacing:.04em;text-transform:lowercase}
 .btn{letter-spacing:.01em}
@@ -63,7 +63,7 @@ body{position:relative}
 #stars img{position:absolute;left:0;top:0;user-select:none;pointer-events:none}
 #stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .eyebrow{color:var(--p2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;font-weight:800;line-height:1.1;margin:10px 0 14px}
+h2{font-size:clamp(26px,4.4vw,42px);letter-spacing:-.02em;font-weight:700;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
 .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:36px}
 .tracks .tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -84,6 +84,12 @@ h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;font-weight:800;line-hei
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:36px}
 .lists .card{padding:0;overflow:hidden}
 .lists h3{padding:0}
+.ph{display:flex;gap:18px;align-items:center;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.ph .pc{flex:0 0 132px;width:132px;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.ph .pc img{width:100%;height:100%;object-fit:cover;display:block}
+.ph h3{font-size:19px;margin:4px 0 2px;padding:0}.ph p{padding:0;margin:0 0 8px}
+.ph .pl{color:var(--p2);text-decoration:none;font-size:12.5px;font-weight:700;font-family:var(--fm)}.ph .pl:hover{color:var(--t)}
+@media (max-width:760px){.ph{gap:14px;padding:16px 16px 12px}.ph .pc{flex-basis:104px;width:104px}.ph h3{font-size:17px}}
 .lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 20px 0}
 .lh a{color:var(--p2);text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap}
 .lh a:hover{color:var(--t)}
@@ -227,8 +233,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <h2>Produced &amp; mixed by isthxtaj?</h2>
   <p class="lead">Records he's produced and mixed.</p>
   <div class="lists">
-    <div class="card"><div class="lh"><h3>Produced by isthxtaj?</h3><a href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div><p>Beats and production credits.</p><div class="tl" data-list="produced"></div></div>
-    <div class="card"><div class="lh"><h3>Mixed by isthxtaj?</h3><a href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div><p>Mixing credits.</p><div class="tl" data-list="mixed"></div></div>
+    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-035-Image000001/v4/d4/1f/81/d41f81ca-ae85-db01-deb3-33b9bd060a44/image/600x600bb.jpg" alt="Produced by isthxtaj? playlist cover" loading="lazy"></a><div><div class="eyebrow">Playlist</div><h3>Produced by isthxtaj?</h3><p>Beats and production credits.</p><a class="pl" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="produced"></div></div>
+    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-037-Image000001/v4/cf/d4/65/cfd46510-19e4-dd36-f9d4-08e1fd9d88d8/image/600x600bb.jpg" alt="Mixed by isthxtaj? playlist cover" loading="lazy"></a><div><div class="eyebrow">Playlist</div><h3>Mixed by isthxtaj?</h3><p>Mixing credits.</p><a class="pl" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="mixed"></div></div>
   </div>
 </div></section>
 
