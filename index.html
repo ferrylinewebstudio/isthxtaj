@@ -98,6 +98,9 @@ textarea{min-height:100px;resize:vertical}
 .tut{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;margin-top:24px}
 .tut h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
 .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.scf{display:grid;place-items:center;background:radial-gradient(closest-side,rgba(160,132,183,.35),#0b0910);cursor:pointer}
+.scf img{height:84%;aspect-ratio:1;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.scp{position:absolute;width:64px;height:64px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--m);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -167,10 +170,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="soundcloud" style="background:var(--bg2)"><div class="wrap">
   <div class="eyebrow">Listen</div>
   <h2>On SoundCloud</h2>
-  <p class="lead">Beats, remixes, and works in progress straight from the studio.</p>
+  <img class="banner" src="https://i1.sndcdn.com/visuals-000585446055-0oggZa-t2480x520.jpg" alt="isthxtaj? SoundCloud banner" loading="lazy">
+  <div class="tut">
+    <div class="vid scf" id="scf"><img src="https://i1.sndcdn.com/artworks-pLqKoVeNtrUQdHSA-Iyfisw-t500x500.png" alt="spacecreator artwork" loading="lazy"><button class="scp" aria-label="Play spacecreator">&#9654;</button></div>
+    <div><div class="eyebrow">Latest upload</div><h3>spacecreator</h3><p class="lead">Beats, remixes, and works in progress straight from the studio.</p><div class="actions" style="justify-content:flex-start;margin-top:18px"><a class="btn sm" href="https://soundcloud.com/isthatreallyaj/spacecreator" target="_blank" rel="noopener">Open on SoundCloud &#8599;</a></div></div>
+  </div>
   <div class="yt">
-    <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>Listen on SoundCloud</h3><small>Beats, remixes &amp; works in progress &rarr;</small></div></a>
-    <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>isthxtaj?</h3><small>Follow on SoundCloud &rarr;</small></div></a>
+    <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>isthxtaj?</h3><small>SoundCloud profile &rarr;</small></div></a>
+    <a href="https://soundcloud.com/isthatreallyaj/tracks" target="_blank" rel="noopener"><div class="card"><h3>All tracks</h3><small>Beats, remixes &amp; WIPs &rarr;</small></div></a>
   </div>
 </div></section>
 
@@ -289,12 +296,13 @@ const cur=()=>DB[queue[qi]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('[data-list]').forEach(el=>{const L=el.dataset.list;
   el.innerHTML=LISTS[L].map((id,i)=>{const t=DB[id];return `<div class="tr" data-l="${L}" data-i="${i}" data-id="${id}"><img src="${t.art}" alt="" loading="lazy"><div class="n"><b>${esc(t.n)}</b><small>${esc(t.a)} &middot; <a href="${t.url}" target="_blank" rel="noopener">Apple Music &#8599;</a></small></div><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div>`}).join('')});
+document.getElementById('scf').onclick=()=>{const i=LISTS.latest.indexOf(6783022407);if(queue===LISTS.latest&&qi===i&&!au.paused){au.pause();return}queue=LISTS.latest;qi=i;if(!au.src.includes(cur().src.slice(-30)))load();show();play()};
 document.addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r||e.target.closest('a'))return;
   const L=LISTS[r.dataset.l],i=+r.dataset.i;
   if(queue[qi]==r.dataset.id&&!au.paused){au.pause();return}
   if(queue[qi]==r.dataset.id&&au.src){queue=L;qi=i;play();return}
   queue=L;qi=i;load();play()});
-function mark(){document.querySelectorAll('.tr').forEach(r=>{const on=r.dataset.id==queue[qi]&&!au.paused;r.classList.toggle('on',on);r.querySelector('.go').innerHTML=on?'&#10074;&#10074;':'&#9654;'})}
+function mark(){const sp=document.querySelector('.scp');if(sp)sp.innerHTML=(queue[qi]==6783022407&&!au.paused)?'&#10074;&#10074;':'&#9654;';document.querySelectorAll('.tr').forEach(r=>{const on=r.dataset.id==queue[qi]&&!au.paused;r.classList.toggle('on',on);r.querySelector('.go').innerHTML=on?'&#10074;&#10074;':'&#9654;'})}
 function show(){const t=cur();tt.textContent=t.n;ar.textContent=t.a;art.src=t.art;am.href=t.url}
 function load(){au.src=cur().src;show()}
 // Refresh preview links from Apple in case they change.
