@@ -18,7 +18,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 a{color:inherit}
 .preview{background:#000;color:#cfc8dc;font-size:12.5px;text-align:center;padding:8px 14px;border-bottom:1px solid var(--line)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
 .logo img{width:34px;height:34px;border-radius:50%}
@@ -30,7 +30,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.85);backdrop-fi
 .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.25)}
 .btn.sm{padding:9px 18px;font-size:14px}
 .hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center}
-.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:140%;background:radial-gradient(closest-side,rgba(160,132,183,.35),transparent 70%);filter:blur(10px)}
 .bars{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:flex-end;gap:9px;justify-content:center;opacity:.35}
 .bars span{width:12px;height:8%;background:linear-gradient(var(--p2),var(--p));border-radius:3px;transition:height .12s ease-out}
 .bars.idle span{transition:height .6s ease}
@@ -194,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="tracks" data-list="latest"></div>
 </div></section>
 
-<section id="soundcloud" style="background:rgba(20,16,25,.6)"><div class="wrap">
+<section id="soundcloud"><div class="wrap">
   <div class="eyebrow">Listen</div>
   <h2>On SoundCloud</h2>
   <p class="lead">Beats, remixes, and works in progress straight from the studio.</p>
@@ -217,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="services" style="background:rgba(20,16,25,.6)"><div class="wrap">
+<section id="services"><div class="wrap">
   <div class="eyebrow">Services</div>
   <h2>What you can book</h2>
   <div class="services">
@@ -243,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="book" style="background:rgba(20,16,25,.6)"><div class="wrap">
+<section id="book"><div class="wrap">
   <div class="eyebrow">Booking</div>
   <h2>Book a studio session</h2>
   <p class="lead">Pick what you need and when. You'll get a confirmation once your time is locked in.</p>
@@ -358,17 +357,18 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
 // Purple question-mark "stars": scattered in different sizes, they drift and get pushed out of the way by the cursor or finger.
 (function(){
   const box=document.getElementById('stars'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const N=innerWidth<760?26:46,S=[];let mx=-9999,my=-9999;
+  const N=innerWidth<760?44:80,S=[];let mx=-9999,my=-9999;
   for(let i=0;i<N;i++){const im=new Image();im.src='qm.svg';im.alt='';
     const z=Math.pow(Math.random(),1.8),w=12+z*58;
-    const st={el:im,x:Math.random(),y:Math.random(),w,dx:0,dy:0,r:Math.random()*50-25,o:.14+(1-z)*.12+z*.3,ph:Math.random()*6.28,sp:.4+Math.random()*.8};
+    const st={el:im,x:Math.random(),y:Math.random(),w,par:.15+z*.75,dx:0,dy:0,r:Math.random()*50-25,o:.14+(1-z)*.12+z*.3,ph:Math.random()*6.28,sp:.4+Math.random()*.8};
     im.style.width=w+'px';im.style.opacity=st.o;box.appendChild(im);S.push(st)}
   const mv=(x,y)=>{mx=x;my=y};
   addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});
   addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
   addEventListener('pointerleave',()=>mv(-9999,-9999));document.addEventListener('mouseleave',()=>mv(-9999,-9999));
   (function f(){const W=innerWidth,H=innerHeight,t=performance.now()/1000;
-    S.forEach(s=>{const bx=s.x*W,by=s.y*H,fx=still?0:Math.sin(t*s.sp+s.ph)*6,fy=still?0:Math.cos(t*s.sp*.8+s.ph)*6;
+    const sy=scrollY,span=H+160;
+    S.forEach(s=>{const bx=s.x*W,by=((s.y*span-sy*s.par)%span+span)%span-80,fx=still?0:Math.sin(t*s.sp+s.ph)*6,fy=still?0:Math.cos(t*s.sp*.8+s.ph)*6;
       const cx=bx+fx+s.w/2,cy=by+fy+s.w/2,vx=cx-mx,vy=cy-my,d=Math.hypot(vx,vy)||1,R=150+s.w*1.5;
       let tx=0,ty=0;if(d<R){const k=Math.pow(1-d/R,1.6)*(60+(70-s.w)*1.1);tx=vx/d*k;ty=vy/d*k}
       s.dx+=(tx-s.dx)*.12;s.dy+=(ty-s.dy)*.12;
