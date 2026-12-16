@@ -62,10 +62,11 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.25)}
 .btn.sm{padding:9px 18px;font-size:14px}
 .hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center}
-.bars{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:flex-end;gap:9px;justify-content:center;opacity:.35}
-.bars span{width:12px;height:8%;background:linear-gradient(var(--p2),var(--p));border-radius:3px;transition:height .12s ease-out}
-.bars.idle span{transition:height .6s ease}
-@keyframes eq{0%,100%{height:15%}50%{height:90%}}
+main section{position:relative}
+.ribbon{position:absolute;bottom:-55px;left:0;width:100%;height:110px;pointer-events:none}
+.hero .ribbon{bottom:0}
+@media(max-width:760px){.ribbon{height:90px;bottom:-45px}}
+@media(prefers-reduced-motion:reduce){.ribbon{display:none}}
 .hero .inner{position:relative}
 .hero h1{width:min(94%,450px);margin:0 auto 24px}
 .hero h1 svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 22px rgba(160,132,183,.26))}
@@ -257,7 +258,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div id="stars" aria-hidden="true"></div>
 <main id="top">
 <section class="hero">
-  <div class="bars idle" aria-hidden="true"></div>
   <div class="wrap inner">
     <h1><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="isthxtaj?" viewBox="-1 -1 346 178" fill="#a084b7">
 <g id="signature"><g>
@@ -395,7 +395,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <audio id="au" crossorigin="anonymous" preload="none"></audio>
 
 <script>
-const b=document.querySelector('.bars'),bars=[];for(let i=0;i<26;i++){const s=document.createElement('span');b.appendChild(s);bars.push(s)}
+
 document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,L=[];
   f.querySelectorAll('label').forEach(l=>{if(l.closest('.hide'))return;const el=l.querySelector('input,select,textarea');if(!el||!el.value)return;
     const v=el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value;L.push(l.firstChild.textContent.trim()+': '+v)});
@@ -420,7 +420,7 @@ document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();c
     sd.required=tm.required=!dead;dl.required=dead}
   sd.addEventListener('change',times);tm.addEventListener('change',fitLen);st.addEventListener('change',mode);mt.addEventListener('change',mode);
   sd.addEventListener('input',times);mode()})();
-// Every song on the page plays through the bottom player, so the hero bars read the real audio.
+// Every song on the page plays through the bottom player, so the waveforms read the real audio.
 const DB={"1525040070": {"n": "Puppeteer", "a": "Rellz Hundo", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d0/cf/ec/d0cfeca9-24ab-cd1b-bb27-2983193577ce/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/5a/e1/44/5ae1449c-cd08-84e7-7f69-a453e7166b00/mzaf_15135374825394113172.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1525040070"}, "1588798575": {"n": "Cartier Bezel", "a": "ohtrapstar", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7a/29/ae/7a29aeee-4d3d-ca7c-3b04-0ac8f9700d3a/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/83/d0/84/83d08475-eabe-a3a4-ab66-a32e4800fb9f/mzaf_10424460228762610187.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1588798575"}, "1631594050": {"n": "All I Ask For", "a": "Xomaze & Charel Zeitoune", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/22/39/3e223983-5df6-cfb7-b6a5-c2d095b32f3c/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/e8/08/8b/e8088b80-0e19-5484-223f-147bd8cd3e5f/mzaf_6405781347453792631.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1631594050"}, "1664257832": {"n": "¡ Bienvenidos !", "a": "Traudi Lacunza", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7c/00/78/7c007821-4a4d-a2e9-6d3a-7f309f199d9e/859769448963_cover.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/2e/b9/2a2eb952-7fad-6a33-82ea-74f99001f2bf/mzaf_4753896543124921800.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1664257832"}, "1693549532": {"n": "Wya? (feat. Nwk Mike)", "a": "Traudi Lacunza", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/32/19/f8/3219f860-5f0e-38db-cda4-27e36109b852/859775052857_cover.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1b/ce/f8/1bcef8dd-c96b-18b9-93c5-7423540a5a17/mzaf_7954457683131482186.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1693549532"}, "1855176726": {"n": "just a test", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/9d/0e/039d0e66-1a26-b166-8550-699013551c6d/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/e9/cb/16e9cb29-1db1-f035-c1b3-1dad37efed62/mzaf_203117258139162577.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1855176726"}, "1860501602": {"n": "bliss", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ff/13/62/ff1362e9-ddd6-ac29-79d4-3c26800fe527/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/ca/81/8aca818b-63f2-ec17-7c2f-d86ad1e5a43a/mzaf_10401196634221954971.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1860501602"}, "1871965183": {"n": "reflexion", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/82/2d/7c822d1c-40fd-461c-0ff0-f073dad127cb/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/f5/e0/8cf5e0dd-64cc-3e27-aae7-d496536e945f/mzaf_1730684108655613393.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1871965183"}, "1876068965": {"n": "onetwentysix", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/06/5f/19065f59-6026-bf2e-ca09-701c192b3451/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/f9/e8/d9f9e807-3281-2785-a897-265fd24c55b0/mzaf_7125949931002203643.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1876068965"}, "1887275185": {"n": "bubbles", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/7b/a2/db7ba292-e646-9037-e26a-d4b96e44d9f3/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/a6/de/27a6dec6-fb08-1772-980c-766fc6a7456f/mzaf_17028616107871457958.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/1887275185"}, "6783022407": {"n": "spacecreator", "a": "isthxtaj?", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/7f/ec/9b7fec29-2388-2fb4-8129-6032d8c29dd1/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/3b/84/1e3b847b-c82e-1ddc-5646-c9399803076c/mzaf_12379067952841566616.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6783022407"}, "6803012037": {"n": "There Was A Man In Edo", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/69/16/b76916cd-8f85-a2c3-4875-83852af0787e/mzaf_8185927643694795226.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012037"}, "6803012046": {"n": "Johnie (Jyu Autotune)", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/d1/80/88d180a8-2a47-7fb7-58b4-4035e8509539/mzaf_15832761945675620299.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012046"}, "6803012049": {"n": "Tuscon Freak", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/a8/3a/19a83a61-8963-7187-c80c-dd349f3abf89/mzaf_6788617060096316081.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012049"}, "6803012051": {"n": "Fault:Vote", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/2c/ff/442cffc5-1ad3-b5e9-1312-5374e1ffa520/mzaf_6338008989963966299.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012051"}, "6803012052": {"n": "Into The Hour", "a": "N Y D", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/b3/de/aab3de0d-c495-07be-32f9-bc20e8b159e9/artwork.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/fd/70/5afd707d-9786-e600-1ce5-79adab156334/mzaf_5085420636456939130.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6803012052"}, "6799927150": {"n": "E YÉ", "a": "OSÁ & Larz", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/20/1d/a9201d3e-04eb-644a-f7ee-9e5c3e904583/885288242065.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/c8/39/6ec83939-ff4f-89d8-21bb-682bf180554f/mzaf_4631157426035312867.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6799927150"}, "6799927154": {"n": "PARTÉ", "a": "OSÁ, Gidiboybenjy & Meday", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/20/1d/a9201d3e-04eb-644a-f7ee-9e5c3e904583/885288242065.jpg/200x200bb.jpg", "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/92/db/ac/92dbac1b-d369-85fd-012a-95f9de9ca56a/mzaf_1292738382929218504.plus.aac.p.m4a", "url": "https://music.apple.com/us/song/6799927154"}},LISTS={"latest": [6783022407, 1876068965, 1887275185, 1855176726, 1871965183, 1860501602], "produced": [1525040070, 1588798575, 1631594050, 1664257832, 1693549532, 1855176726, 1860501602, 1871965183, 1876068965, 1887275185, 6783022407, 6803012037], "sc": [6783022407, 1887275185, 1876068965, 1871965183, 1860501602, 1855176726], "mixed": [6803012037, 6803012046, 6803012049, 6803012051, 6803012052, 6799927150, 6799927154]};
 const au=document.getElementById('au'),pp=document.getElementById('pp'),pl=document.getElementById('pl');
 const tt=document.getElementById('tt'),ar=document.getElementById('ar'),art=document.getElementById('art'),am=document.getElementById('am'),pf=document.getElementById('pf');
@@ -451,22 +451,116 @@ const next=()=>{qi=(qi+1)%queue.length;load();play()};
 pp.onclick=()=>au.paused?play():au.pause();
 document.getElementById('nx').onclick=next;
 document.getElementById('mn').onclick=function(){pl.classList.toggle('min');this.innerHTML=pl.classList.contains('min')?'&#9835;':'&ndash;'};
-au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause');b.classList.remove('idle');mark()});
-au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');bars.forEach(s=>s.style.height='8%');mark()});
+au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause');mark()});
+au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');mark()});
 au.addEventListener('ended',next);
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
-// Map 26 bars across ~40 Hz-11 kHz on a log scale, so the low end spreads over more bars.
-const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/bars.length));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
-(function tick(){
-  if(an&&!au.paused){an.getByteFrequencyData(freq);
-    bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
-      s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
-  requestAnimationFrame(tick)})();
+// Share the player's analyser across the section breaks and visible background marks.
+const litMarks=new Set();
+(function visualizer(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const active=new Set(),levels=new Float32Array(32);
+  const observer=new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(e.isIntersecting)active.add(e.target);
+      else active.delete(e.target);
+    }
+    draw(performance.now());
+  });
+  document.querySelectorAll('main section:not(#book)').forEach((section,i)=>{
+    const canvas=document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');
+    canvas.className='ribbon';
+    canvas.offsetPhase=i*2.4;
+    section.append(canvas);
+    observer.observe(canvas);
+  });
+
+  let last=0,phase=0,scroll=scrollY,swell=0,pointerX=0,pointerY=0,touched=-Infinity;
+  function point(e){
+    pointerX=e.clientX;pointerY=e.clientY;touched=performance.now();
+  }
+  addEventListener('pointermove',point,{passive:true});
+  addEventListener('pointerdown',point,{passive:true});
+  function spectrum(){
+    const playing=an&&!au.paused&&au.readyState>=2;
+    if(playing)an.getByteFrequencyData(freq);
+    for(let i=0;i<levels.length;i++){
+      // Logarithmic bands keep bass and treble distinct.
+      const edge=n=>Math.round(2*Math.pow(256,n/levels.length));
+      const start=edge(i),end=Math.max(start+1,edge(i+1));
+      let peak=0;
+      if(playing)for(let k=start;k<end;k++)peak=Math.max(peak,freq[k]);
+      const energy=(peak/255)**2.5;
+      levels[i]+=(energy-levels[i])*(energy>levels[i] ? .55 : .15);
+    }
+  }
+  function ribbon(canvas,now,bass,high){
+    const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+    if(!w||!h)return;
+    const ratio=Math.min(devicePixelRatio,2);
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    }
+    const c=canvas.getContext('2d');
+    c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+    const t=phase+canvas.offsetPhase;
+    const proximity=Math.max(0,1-Math.abs(pointerY-rect.top-h/2)/150)*Math.max(0,1-(now-touched)/1600);
+    const ink=c.createLinearGradient(0,0,w,0);
+    ink.addColorStop(0,'transparent');ink.addColorStop(.2,'#a577ec');
+    ink.addColorStop(.52,'#efd5ff');ink.addColorStop(.8,'#b996f1');ink.addColorStop(1,'transparent');
+    c.strokeStyle=ink;
+    for(let line=-4;line<=4;line++){
+      c.beginPath();
+      for(let x=0;x<=w;x+=3){
+        const u=x/w,f=Math.abs(u*2-1)*30,i=Math.floor(f);
+        const energy=levels[i]+(levels[i+1]-levels[i])*(f-i);
+        const pull=proximity*Math.exp(-(((x+rect.left-pointerX)/95)**2));
+        const envelope=Math.sin(Math.PI*u)**.7;
+        const amplitude=.09+.11*bass+.11*energy+.055*swell+.08*pull;
+        const wave=Math.sin(13*u+t+line*.34+pull*2)+.36*Math.sin(24*u-t*.7-line*.19);
+        const detail=high*.045*Math.sin(82*u+t*3+line*.5);
+        c.lineTo(x,h*(.5+envelope*(amplitude*wave+detail)));
+      }
+      c.globalAlpha=(line===0 ? .65 : .21)*(1+.45*bass+.25*swell);
+      c.lineWidth=line===0?1.5:.85;c.stroke();
+    }
+  }
+  function draw(now){
+    if(reduced.matches)return;
+    const delta=scrollY-scroll;
+    scroll=scrollY;swell=Math.min(1,swell*.87+Math.abs(delta)/100);
+    phase+=Math.min(70,now-last)*.00065+delta*.002;
+    last=now;spectrum();
+    const bass=Math.max(...levels.subarray(0,9)),high=Math.max(...levels.subarray(21));
+    for(const canvas of active)ribbon(canvas,now,bass,high);
+    for(const mark of litMarks){
+      const energy=levels[mark.band];
+      const glow=Math.round(100*(energy*.31+swell*.055));
+      if(mark.glow===glow)continue;
+      mark.glow=glow;mark.style.opacity=mark.base+glow/100;
+    }
+  }
+  function frame(now){
+    if(reduced.matches)return;
+    if(now-last>=32)draw(now);
+    requestAnimationFrame(frame);
+  }
+  reduced.addEventListener('change',()=>{
+    if(!reduced.matches)requestAnimationFrame(frame);
+    else for(const mark of litMarks){mark.style.opacity=mark.base;mark.glow=0}
+  });
+  requestAnimationFrame(frame);
+})();
 // One continuous background. Only nearby marks drift, independently of pointer movement.
 (function(){
   const box=document.getElementById('stars');
   const visible=new IntersectionObserver(entries=>{
-    for(const e of entries)e.target.classList.toggle('visible',e.isIntersecting)
+    for(const e of entries){
+      e.target.classList.toggle('visible',e.isIntersecting);
+      if(e.isIntersecting)litMarks.add(e.target);
+      else {litMarks.delete(e.target);e.target.style.opacity=e.target.base;e.target.glow=0}
+    }
   },{rootMargin:'180px'});
   const grid=new Map(),G=200,key=(gx,gy)=>gx+','+gy;
   let W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
@@ -488,7 +582,7 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
   function fill(){
     const width=box.clientWidth,height=box.clientHeight;
     if(Math.abs(width-W)>16){
-      visible.disconnect();grid.clear();pushed.clear();box.replaceChildren();W=width;H=0;
+      visible.disconnect();litMarks.clear();grid.clear();pushed.clear();box.replaceChildren();W=width;H=0;
     }
     if(height<=H)return;
     const end=height+200,per=W<760?34:60,N=Math.round(per*(end-H)/innerHeight);
@@ -506,7 +600,8 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
       if(!placed)continue;
       im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
       const st={el:im,x,y,w,reach,r:Math.random()*50-25};
-      im.style.width=w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
+      im.style.width=w+'px';im.base=.16+z*.34;im.style.opacity=im.base;
+      im.band=Math.floor((1-Math.sqrt(z))*31);
       // Larger foreground marks roam farther. Tilt each ellipse independently.
       const minor=radius*(.48+Math.random()*.4),tilt=Math.random()*Math.PI;
       const direction=Math.random()<.5?-1:1,period=42+Math.random()*24;
