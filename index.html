@@ -241,6 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 }
 </style>
 <link rel="stylesheet" href="space.css?v=4">
+<link rel="stylesheet" href="booking-motion.css">
 </head>
 <body>
 <script>document.addEventListener("error",e=>{const img=e.target;if(img instanceof HTMLImageElement && img.matches("#art,.tr img,.pc img") && !img.classList.contains("art-fallback") && !img.src.endsWith("/qm.svg")){img.classList.add("art-fallback");img.src="qm.svg"}},true)</script>
@@ -382,7 +383,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="row"><label>Your name<input required placeholder="Full name"></label><label>Phone or email<input required placeholder="How to reach you"></label></div>
         <label>Project details<textarea placeholder="What are you working on? Links to references or demos help."></textarea></label>
         <button class="btn" type="submit">Request Booking</button>
-        <div class="ok" id="ok">Your email app should open with the request filled in. Hit send and isthxtaj? will confirm. If it didn't open, call or text (929) 379-6628 or email isthxtaj@gmail.com.</div>
+        <div class="ok" id="ok" role="status" tabindex="-1">
+          <div class="milestone requested" aria-hidden="true"><div class="medallion"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="flight" d="M7 21 40 7 27 41l-6-15-14-5Zm14 5L40 7"/></svg></div></div>
+          <h3>Email draft ready</h3>
+          Send the draft in your email app to request your session. Your time is still unconfirmed. If the app didn’t open, email <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a> or call or text <a href="tel:+19293796628">(929) 379-6628</a>.
+        </div>
       </form>
     </div>
   </div>
@@ -406,7 +411,9 @@ document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();c
   f.querySelectorAll('label').forEach(l=>{if(l.closest('.hide'))return;const el=l.querySelector('input,select,textarea');if(!el||!el.value)return;
     const v=el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value;L.push(l.firstChild.textContent.trim()+': '+v)});
   location.href='mailto:isthxtaj@gmail.com?subject='+encodeURIComponent('Booking request')+'&body='+encodeURIComponent(L.join('\n'));
-  document.getElementById('ok').style.display='block'});
+  const notice=document.getElementById('ok');
+  notice.style.display='block';notice.focus()});
+document.getElementById('bf').addEventListener('input',()=>{document.getElementById('ok').style.display='none'});
 // Booking rules: Mon-Fri 8-11 PM, Sat & Sun 10 AM-11 PM. Mixing can be in person or by deadline.
 (function(){
   const $=id=>document.getElementById(id),st=$('stype'),mt=$('mtype'),sd=$('sdate'),tm=$('stime'),ln=$('slen'),dl=$('dl');
