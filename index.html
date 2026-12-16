@@ -41,13 +41,14 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#a084b7}
 .logo-mark::before{content:"";width:48%;height:48%;background:white;-webkit-mask:url(qm.svg) center/contain no-repeat;mask:url(qm.svg) center/contain no-repeat}
 .logo svg{width:94px;height:auto;fill:#a084b7}
-.package-note{width:fit-content;max-width:100%;padding:13px 24px;background:#21172eee;border:1px solid #e2c4ff38;border-radius:999px;box-shadow:inset 0 1px #ffffff08;margin:30px auto 0;text-align:center;text-wrap:balance;color:#decfe9;font:400 clamp(19px,2.3vw,26px)/1.25 var(--fd)}
+.package-note{margin:36px auto 0;text-align:center;text-wrap:balance;color:#decfe9;font:400 clamp(22px,2.7vw,32px)/1.3 var(--fd)}
+.package-note span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
   .package-note.waiting{opacity:0}
-  .package-note.arrived{animation:pricingEntry .78s cubic-bezier(.18,.8,.24,1) both}
+  .package-note.arrived span{animation:pricingEntry .56s cubic-bezier(.18,.8,.24,1) calc(var(--order)*85ms) both}
 }
 @keyframes pricingEntry{
-  from{opacity:0;transform:translateY(36px) perspective(600px) rotateX(-14deg) scale(.94)}
+  from{opacity:0;transform:translateY(.85em) rotate(3deg)}
   to{opacity:1;transform:none}
 }
 @media(max-width:380px){
@@ -685,6 +686,15 @@ if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-pr
     note.classList.replace('waiting','arrived');
     entry.disconnect();
   },{rootMargin:'0px 0px -110px 0px',threshold:.15});
+  const words=note.textContent.trim().split(/\s+/);
+  note.replaceChildren();
+  words.forEach((word,i)=>{
+    const part=document.createElement('span');
+    part.style.setProperty('--order',i);
+    part.textContent=word;
+    if(i)note.append(' ');
+    note.append(part);
+  });
   note.classList.add('waiting');
   entry.observe(note);
 }
