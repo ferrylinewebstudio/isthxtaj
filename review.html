@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://isthxtaj-booking.isthxtaj.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Booking review · isthxtaj?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3f9;color:#251830;font:16px/1.5 system-ui}main{max-width:550px;margin:5vh auto;padding:24px}section{background:white;border-radius:22px;padding:clamp(18px,5vw,32px);box-shadow:0 14px 50px #47336712}img{width:105px;display:block;margin:auto auto 25px}h1{font-size:26px;letter-spacing:-.8px;margin:0 0 14px}h2{font-size:18px}input,button{font:inherit;border-radius:12px;padding:13px;width:100%;margin:6px 0 10px;border:1px solid #d9d1e3;min-width:0}button{background:#513570;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.5}.light{background:#f6f2fa;color:#513570}.deny{background:white;color:#953939}small,label{font-size:14px;color:#624d76}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}pre{background:#f7f5fa;padding:15px;border-radius:14px;font-size:14px}a{color:#513570}#status{font-weight:600}summary{cursor:pointer;margin:14px 0}footer{text-align:center;padding:18px;font-size:14px}
+</style></head><body><main><img src="/logo-circle.svg" alt="isthxtaj?"><section>
+<small>ISTHXTAJ? &nbsp; / &nbsp; BOOKINGS</small><h1 id="title">Private booking review</h1>
+<div id="panel"></div><p id="status" role="status"></p></section>
+<footer><a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></footer></main>
+<script>
+const [ref,token]=location.hash.slice(1).split('/'),owner=!token;
+const el=id=>document.getElementById(id),panel=el('panel'),statusBox=el('status');
+let password='',busy=false,current;
+function add(tag,text,cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;panel.append(n);return n}
+function field(title,type,value=''){
+ const l=add('label',title),i=document.createElement('input');i.type=type;i.value=value;l.append(i);return i
+}
+function button(label,fn,cls=''){const b=add('button',label,cls);b.onclick=fn}
+async function run(action,values={}){
+ if(busy)return;
+ busy=true;statusBox.textContent='Working…';panel.inert=true;
+ try{
+  const response=await fetch('https://isthxtaj-booking.isthxtaj.workers.dev/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,ref,token,password,rev:current?.rev,...values})});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||'Unable to load. Please try again.');
+  current=data;render(data);statusBox.textContent=action==='view'?'':'Response saved.';
+ }catch(e){statusBox.textContent=e.message+' Reopen the email link to check the latest status.'}
+ finally{busy=false;panel.inert=false}
+}
+function render(b){
+ panel.replaceChildren();el('title').textContent=owner?b.artist+' · '+b.state:'Your booking · '+b.state;
+ add('p',[b.type,b.date,b.time?b.time+' ET':'Deadline',b.hours].filter(Boolean).join('  ·  '));
+ if(owner){add('p',b.email);let d=add('details','');const s=document.createElement('summary');s.textContent='Original request';d.append(s);const p=document.createElement('pre');p.textContent=b.details;d.append(p)}
+ if(b.outbox){add('p','Email delivery pending.');if(owner)button('Retry email',()=>run('retry'));return}
+ if(!owner){
+  add('p','Estimated total $'+b.total+' · Minimum deposit $50');
+  if(b.state==='Proposed'){
+   add('p','Accept to receive your deposit link by email. Your time is secured after payment.');
+   button('Accept new date',()=>run('accept'));button('Ask for another time',()=>run('change'),'light');
+  }else add('p',b.state==='Approved'?'Check your email for the deposit link.':'Your request for a different time was sent to the studio.');
+  return
+ }
+ if(b.state==='Approved'){
+  add('p','Total $'+b.total+'. Verify payment in Stripe or your own records before confirming.');
+  const paid=field('Amount received ($)','number');paid.min=50;paid.max=b.total;paid.step='.01';
+  button('Confirm payment & email client',()=>{if(confirm('Confirm you received $'+paid.value+' and secure this booking?'))run('paid',{amount:+paid.value})});return
+ }
+ if(b.state==='Confirmed'){add('p','Paid $'+b.paid+' · Balance $'+(b.total-b.paid).toFixed(2));return}
+ if(b.state==='Declined')return;
+ const total=field('Estimated total including session time ($)','number',b.total||'');total.min=50;total.step='.01';
+ add('small','Check availability and pricing before sending. The $50 minimum deposit counts toward the total.');
+ if(b.state!=='Proposed'&&b.state!=='Change requested')button('Approve & send deposit link',()=>{if(confirm('Approve the displayed date for $'+total.value+' and email the deposit link?'))run('approve',{total:+total.value})});
+ add('h2','Offer another date');const date=field('New date','date'),time=b.time?field('Start time · New York','time'):null;
+ if(time)time.step=1800;
+ button('Send reschedule offer',()=>{if(confirm('Send this proposed date and price to the client?'))run('propose',{date:date.value,time:time?.value,total:+total.value})},'light');
+ button('Decline request',()=>{if(confirm('Decline this request and notify the client?'))run('deny')},'deny');
+}
+if(!ref)add('p','Open the private link in your booking email.');
+else if(owner){
+ const input=field('Studio password','password');
+ const login=()=>{password=input.value;input.value='';run('view')};
+ input.onkeydown=e=>{if(e.key==='Enter')login()};
+ button('Open request',login)
+}else run('view');
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>
