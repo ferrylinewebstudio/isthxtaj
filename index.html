@@ -389,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="card"><ul class="steps">
       <li><b>1</b><span>Choose your desired service, date, and time that works for you.</span></li>
       <li><b>2</b><span>Add your contact info along with a little info on what you&rsquo;re working on.</span></li>
-      <li><b>3</b><span>Once completed, isthxtaj? will confirm your booking and all the details.</span></li>
+      <li><b>3</b><span>After approval, a minimum $50 deposit secures your booking.</span></li>
     </ul>
     <div class="contact" id="contact"><div class="eyebrow">Reach him directly</div>
       <a href="tel:+19293796628">(929) 379-6628</a>
@@ -403,15 +403,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div id="sched"><div class="row"><label>Date<input type="date" id="sdate" required></label><label>Start time<select id="stime" required><option value="">Pick a date first</option></select></label></div>
         <p class="hint" style="margin-top:8px">Available Mon&ndash;Fri 8&ndash;11 PM, Sat &amp; Sun 10 AM&ndash;11 PM.</p></div>
         <label id="dlw" class="hide">Deadline date<input type="date" id="dl"></label>
-        <div class="row"><label id="lenw">Length<select id="slen"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4+ hours</option></select></label><label>Artist name<input placeholder="Your artist name"></label></div>
-        <div class="row"><label>Your name<input required placeholder="Full name"></label><label>Phone or email<input required placeholder="How to reach you"></label></div>
-        <label>Project details<textarea placeholder="What are you working on? Links to references or demos help."></textarea></label>
-        <button class="btn" type="submit">Request Booking</button>
+        <div class="row"><label id="lenw">Length<select id="slen"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4+ hours</option></select></label><label>Artist name<input maxlength="120" placeholder="Your artist name"></label></div>
+        <div class="row"><label>Your name<input required maxlength="120" placeholder="Full name"></label><label>Email<input type="email" autocomplete="email" required maxlength="254" placeholder="Your email"></label></div><div><label>Phone (optional)<input type="tel" maxlength="32" autocomplete="tel"></label></div>
+        <label>Project details<textarea maxlength="2400" placeholder="What are you working on? Links to references or demos help."></textarea></label>
+        <div class="cf-turnstile" data-size="flexible" data-action="booking" data-sitekey="0x4AAAAAAGzVj55MomgWdAEx"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><button class="btn" type="submit">Request Booking</button>
         <div class="ok" id="ok" role="status" tabindex="-1">
           <div class="milestone requested" aria-hidden="true"><div class="medallion"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="flight" d="M7 21 40 7 27 41l-6-15-14-5Zm14 5L40 7"/></svg></div></div>
-          <h3>Email draft ready</h3>
-          Send the draft in your email app to request your session. Your time is still unconfirmed. If the app didn’t open, email <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a> or call or text <a href="tel:+19293796628">(929) 379-6628</a>.
-        </div>
+          </div>
       </form>
     </div>
   </div>
@@ -432,12 +430,38 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <script>
 
-document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,L=[];
-  f.querySelectorAll('label').forEach(l=>{if(l.closest('.hide'))return;const el=l.querySelector('input,select,textarea');if(!el||!el.value)return;
-    const v=el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value;L.push(l.firstChild.textContent.trim()+': '+v)});
-  location.href='mailto:isthxtaj@gmail.com?subject='+encodeURIComponent('Booking request')+'&body='+encodeURIComponent(L.join('\n'));
-  const notice=document.getElementById('ok');
-  notice.style.display='block';notice.focus()});
+const bookingForm=document.getElementById('bf');
+let lastBooking,requestId;
+bookingForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,button=f.querySelector('button'),notice=document.getElementById('ok');
+  if(button.disabled)return;
+  const lines=[];
+  f.querySelectorAll('label').forEach(l=>{
+    if(l.closest('.hide'))return;
+    const el=l.querySelector('input,select,textarea');
+    if(!el?.value||el.type==='email')return;
+    lines.push(l.firstChild.textContent.trim()+': '+(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value));
+  });
+  const booking={email:f.querySelector('[type=email]').value.trim(),details:lines.join('\n')};
+  if(JSON.stringify(booking)!==lastBooking){
+    lastBooking=JSON.stringify(booking);
+    requestId=crypto.randomUUID();
+  }
+  const show=message=>{notice.textContent=message;notice.style.display='block';notice.focus()};
+  const token=f.querySelector('[name="cf-turnstile-response"]')?.value;
+  if(!token){show('Please complete the security check. If it doesn’t load, email isthxtaj@gmail.com.');return;}
+  button.disabled=true;button.textContent='Sending…';
+  try{
+    const r=await fetch('https://isthxtaj-booking.isthxtaj.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...booking,token,id:requestId}),signal:AbortSignal.timeout(26000)});
+    if(!r.ok)throw Error();
+    const {receipt}=await r.json();
+    show('Request submitted. Your booking is pending approval. No deposit is due yet.'+(receipt?'':' Your email receipt could not be confirmed. Please do not resubmit.'));
+    f.reset();document.getElementById('stype').dispatchEvent(new Event('change'));document.getElementById('sdate').dispatchEvent(new Event('change'));
+  }catch{
+    show('We couldn’t confirm your request. Please retry or email isthxtaj@gmail.com directly.');
+  }finally{window.turnstile?.reset();button.disabled=false;button.textContent='Request Booking'}
+});
 document.getElementById('bf').addEventListener('input',()=>{document.getElementById('ok').style.display='none'});
 // Booking rules: Mon-Fri 8-11 PM, Sat & Sun 10 AM-11 PM. Mixing can be in person or by deadline.
 (function(){
