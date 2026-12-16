@@ -202,6 +202,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .player .meta b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player .meta small{color:var(--m);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player .meta small a{color:var(--p2);text-decoration:none}
+#miniMeter{display:block;width:100%;min-width:0;height:18px;margin-top:2px}
+@media(prefers-reduced-motion:reduce){#miniMeter{display:none}}
 .prog{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;width:0;background:var(--p)}
 .player button{background:none;border:0;color:var(--m);font-size:18px;cursor:pointer;padding:6px;line-height:1}
@@ -395,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <div class="player" id="pl">
   <img id="art" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">
-  <div class="meta"><b id="tt">spacecreator</b><small><span id="ar">isthxtaj?</span> &middot; preview &middot; <a id="am" href="https://music.apple.com/us/artist/isthxtaj/1854192834" target="_blank" rel="noopener">Apple Music &#8599;</a></small><div class="prog"><i id="pf"></i></div></div>
+  <div class="meta"><b id="tt">spacecreator</b><small><span id="ar">isthxtaj?</span> &middot; preview &middot; <a id="am" href="https://music.apple.com/us/artist/isthxtaj/1854192834" target="_blank" rel="noopener">Apple Music &#8599;</a></small><canvas id="miniMeter" width="640" height="36" aria-hidden="true"></canvas><div class="prog"><i id="pf"></i></div></div>
   <button id="pp" class="pp" aria-label="Play">&#9654;</button>
   <button id="nx" aria-label="Next song">&#9197;</button>
   <button id="mn" aria-label="Minimize player">&ndash;</button>
@@ -469,7 +471,7 @@ au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute(
 au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');mark()});
 au.addEventListener('ended',next);
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
-// One studio-style level meter. Visible question marks share its frequency bands.
+// Both meters share one analyser. Visible question marks share its frequency bands.
 const starLevels=new Float32Array(32);
 (function visualizer(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -483,6 +485,24 @@ const starLevels=new Float32Array(32);
     meter.append(el);
     return {el,start,end:Math.max(start+1,edges[i+1]),level:0,peak:0};
   });
+  const mini=document.getElementById('miniMeter').getContext('2d');
+  const tint=mini.createLinearGradient(0,0,0,36);
+  tint.addColorStop(0,'#dbb9f6');
+  tint.addColorStop(1,'#9065b2');
+  function paintMini(){
+    mini.clearRect(0,0,640,36);
+    bars.forEach(({level,peak},i)=>{
+      const x=i*20+2;
+      mini.fillStyle=tint;
+      const h=2+Math.round(level*30);
+      mini.fillRect(x,36-h,16,h);
+      if(peak>.03){
+        mini.fillStyle='#ead3ff';
+        mini.fillRect(x,31-Math.round(peak*30),16,2);
+      }
+    });
+  }
+  paintMini();
   let frame=0,last=0;
   function draw(now){
     frame=requestAnimationFrame(draw);
@@ -501,6 +521,7 @@ const starLevels=new Float32Array(32);
       if(peak!==bar.lastPeak)bar.el.style.setProperty('--peak',peak+'%');
       bar.lastLevel=level;bar.lastPeak=peak;
     }
+    if(!pl.classList.contains("min"))paintMini();
     bars.forEach((bar,i)=>starLevels[i]=bar.level);window.updateField?.();
   }
   function sync(){
@@ -513,6 +534,7 @@ const starLevels=new Float32Array(32);
       bar.level=bar.peak=0;
       bar.el.removeAttribute('style');bar.lastLevel=bar.lastPeak=null;
     }
+    paintMini();
     starLevels.fill(0);window.updateField?.();
   }
   for(const event of ['playing','pause','ended','emptied','error'])au.addEventListener(event,sync);
