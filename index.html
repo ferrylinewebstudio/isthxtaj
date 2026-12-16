@@ -92,23 +92,6 @@ label{font-size:12px;letter-spacing:.04em}
 .tr b{font-weight:600}
 main,footer{position:relative;z-index:1}
 body{position:relative}
-#stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#stars{contain:layout paint}
-@keyframes drift{
-  0%,100%{translate:var(--orbit0)}
-  12.5%{translate:var(--orbit1)}
-  25%{translate:var(--orbit2)}
-  37.5%{translate:var(--orbit3)}
-  50%{translate:var(--orbit4)}
-  62.5%{translate:var(--orbit5)}
-  75%{translate:var(--orbit6)}
-  87.5%{translate:var(--orbit7)}
-}
-@media(prefers-reduced-motion:no-preference){
-  #stars img.visible{animation:drift var(--period) linear var(--phase) infinite}
-}
-#stars img{position:absolute;left:0;top:0;user-select:none;pointer-events:none}
-#stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .eyebrow{color:var(--p2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.02em;font-weight:800;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
@@ -243,9 +226,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .hero{padding:80px 0 100px}
   .role{font-size:10.5px;letter-spacing:.14em}
 }
+/* Existing layout stays in flow. Perspective is purely visual. */
+@media (prefers-reduced-motion:no-preference){
+  main{overflow-x:clip}
+  .hero h1{position:relative;transform-style:preserve-3d}
+  .hero h1::before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse,#9165ba25,transparent 68%);transform:translateZ(-45px);pointer-events:none}
+  .hero h1 svg{filter:drop-shadow(0 1px 0 #71548a) drop-shadow(0 2px 0 #49355d) drop-shadow(0 12px 16px #a67ade44)}
+
+  .plane:not(h1){box-shadow:inset 0 1px #e5cfff13,0 5px 0 -2px #281e33,0 16px 26px -10px #000b}
+  .tracks .plane,.tile.plane,.services .plane{transform-style:preserve-3d}
+  .tracks .plane img,.tile.plane .cv,.services .plane h3{transform:translateZ(16px)}
+  .tracks .plane img{box-shadow:0 6px 12px #0008}
+  .plane.is-near:not(h1){border-color:#bd96d76b;box-shadow:inset 0 1px #ead6ff30,0 5px 0 -2px #352643,0 20px 34px -12px #000c}
+}
 </style>
+<link rel="stylesheet" href="space.css?v=4">
 </head>
 <body>
+<script>document.addEventListener("error",e=>{const img=e.target;if(img instanceof HTMLImageElement && img.matches("#art,.tr img,.pc img") && !img.classList.contains("art-fallback") && !img.src.endsWith("/qm.svg")){img.classList.add("art-fallback");img.src="qm.svg"}},true)</script>
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <header><div class="wrap nav">
   <a class="logo" href="#top" aria-label="isthxtaj? home">
@@ -256,12 +255,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <a class="btn sm" href="#book">Book a Session</a>
 </div></header>
 
-<div id="stars" aria-hidden="true"></div>
+
 <main id="top">
 <section class="hero">
   <div class="meter" aria-hidden="true"></div>
   <div class="wrap inner">
     <h1><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="isthxtaj?" viewBox="-1 -1 346 178" fill="#a084b7">
+<g aria-hidden="true">
+  <use href="#signature" fill="#513570" y="2.4"/>
+  <use href="#signature" fill="#785398" y="1.6"/>
+  <use href="#signature" fill="#906cb1" y=".8"/>
+</g>
 <g id="signature"><g>
     <path d="M247.288,71.047c-1.559.276-3.031,2.687-4.698,2.32-1.089-.24-1.425-2.189-.846-3.024.718-1.037,1.583-1.594,2.527-2.372.864-.711,2.274-1.093,3.069-.172.958,1.11-.109,2.278-.052,3.248Z"/>
     <g>
@@ -308,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <h2>On SoundCloud</h2>
   <p class="lead">Beats, remixes, and works in progress, all in one place.</p>
   <div class="tut">
-    <div class="vid scf tr" data-l="sc" data-i="0" data-id="sc-spacecreator"><img src="https://i1.sndcdn.com/artworks-pLqKoVeNtrUQdHSA-Iyfisw-t500x500.png" alt="spacecreator artwork" loading="lazy"><button class="go scp" aria-label="Play spacecreator">&#9654;</button></div>
+    <div class="vid scf tr" data-l="sc" data-i="0" data-id="sc-spacecreator"><img src="https://i1.sndcdn.com/artworks-pLqKoVeNtrUQdHSA-Iyfisw-t500x500.png" alt="spacecreator artwork" loading="lazy" decoding="async"><button class="go scp" aria-label="Play spacecreator">&#9654;</button></div>
     <div><div class="eyebrow">Latest upload</div><h3>spacecreator</h3><p class="lead">Tap to listen</p><div class="actions" style="justify-content:flex-start;margin-top:18px"><a class="btn sm" href="https://soundcloud.com/isthatreallyaj/spacecreator" target="_blank" rel="noopener">Open on SoundCloud &#8599;</a><a class="btn sm ghost" href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener">Follow</a></div></div>
   </div>
   <div class="eyebrow" style="margin-top:44px">More uploads</div>
@@ -321,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <h2>Produced &amp; mixed by isthxtaj?</h2>
   <p class="lead">Playlists of records he&rsquo;s produced &amp; mixed.</p>
   <div class="lists">
-    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-035-Image000001/v4/d4/1f/81/d41f81ca-ae85-db01-deb3-33b9bd060a44/image/600x600bb.jpg" alt="Produced by isthxtaj? playlist cover" loading="lazy"></a><div><div class="eyebrow">Playlist</div><h3>Produced by isthxtaj?</h3><p>Beats and production credits.</p><a class="pl" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="produced"></div></div>
-    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-037-Image000001/v4/cf/d4/65/cfd46510-19e4-dd36-f9d4-08e1fd9d88d8/image/600x600bb.jpg" alt="Mixed by isthxtaj? playlist cover" loading="lazy"></a><div><div class="eyebrow">Playlist</div><h3>Mixed by isthxtaj?</h3><p>Mixing credits.</p><a class="pl" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="mixed"></div></div>
+    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-035-Image000001/v4/d4/1f/81/d41f81ca-ae85-db01-deb3-33b9bd060a44/image/600x600bb.jpg" alt="Produced by isthxtaj? playlist cover" loading="lazy" decoding="async"></a><div><div class="eyebrow">Playlist</div><h3>Produced by isthxtaj?</h3><p>Beats and production credits.</p><a class="pl" href="https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="produced"></div></div>
+    <div class="card"><div class="ph"><a class="pc" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener"><img src="https://is1-ssl.mzstatic.com/image/thumb/SG-MQ-US-037-Image000001/v4/cf/d4/65/cfd46510-19e4-dd36-f9d4-08e1fd9d88d8/image/600x600bb.jpg" alt="Mixed by isthxtaj? playlist cover" loading="lazy" decoding="async"></a><div><div class="eyebrow">Playlist</div><h3>Mixed by isthxtaj?</h3><p>Mixing credits.</p><a class="pl" href="https://music.apple.com/us/playlist/mixed-by-isthxtaj/pl.u-LdbqqPdTNxJE5e" target="_blank" rel="noopener">View in Apple Music &#8599;</a></div></div><div class="tl" data-list="mixed"></div></div>
   </div>
 </div></section>
 
@@ -431,8 +435,8 @@ if(!queue.length)queue=Object.keys(DB).filter(id=>DB[id].src);
 const cur=()=>DB[queue[qi]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.querySelectorAll('[data-list]').forEach(el=>{const L=el.dataset.list,sk=+(el.dataset.skip||0);
-  if(L==='sc'){el.innerHTML=LISTS.sc.slice(sk).map((id,j)=>{const t=DB[id],i=j+sk;return `<div class="tr tile" data-l="sc" data-i="${i}" data-id="${id}"><div class="cv"><img src="${esc(t.art.replace('200x200','400x400'))}" alt="" loading="lazy"><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div><b>${esc(t.n)}</b><small>isthxtaj?</small></div>`}).join('');return}
-  el.innerHTML=LISTS[L].map((id,i)=>{const t=DB[id];return `<div class="tr" data-l="${L}" data-i="${i}" data-id="${id}"><img src="${esc(t.art)}" alt="" loading="lazy"><div class="n"><b>${esc(t.n)}</b><small>${esc(t.a)}${L==="latest"?` &middot; <a href="${t.url}" target="_blank" rel="noopener">Apple Music &#8599;</a>`:""}</small></div><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div>`}).join('')});
+  if(L==='sc'){el.innerHTML=LISTS.sc.slice(sk).map((id,j)=>{const t=DB[id],i=j+sk;return `<div class="tr tile" data-l="sc" data-i="${i}" data-id="${id}"><div class="cv"><img src="${esc(t.art.replace('200x200','400x400'))}" alt="" loading="lazy" decoding="async"><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div><b>${esc(t.n)}</b><small>isthxtaj?</small></div>`}).join('');return}
+  el.innerHTML=LISTS[L].map((id,i)=>{const t=DB[id];return `<div class="tr" data-l="${L}" data-i="${i}" data-id="${id}"><img src="${esc(t.art)}" alt="" loading="lazy" decoding="async"><div class="n"><b>${esc(t.n)}</b><small>${esc(t.a)}${L==="latest"?` &middot; <a href="${t.url}" target="_blank" rel="noopener">Apple Music &#8599;</a>`:""}</small></div><button class="go" aria-label="Play ${esc(t.n)}">&#9654;</button></div>`}).join('')});
 document.querySelectorAll('.tr[data-id]').forEach(row=>{
   const t=DB[row.dataset.id];
   if(t.src)return;
@@ -469,10 +473,12 @@ au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-la
 au.addEventListener('ended',next);
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // One studio-style level meter. Visible question marks share its frequency bands.
-const litMarks=new Set();
+const starLevels=new Float32Array(32);
 (function visualizer(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const meter=document.querySelector('.meter');
+  let onScreen=true;
+  new IntersectionObserver(([e])=>{onScreen=e.isIntersecting}).observe(meter);
   const bands=32;
   const edges=Array.from({length:bands+1},(_,i)=>Math.round(2*256**(i/bands)));
   const bars=edges.slice(0,-1).map((start,i)=>{
@@ -492,15 +498,13 @@ const litMarks=new Set();
       const target=au.readyState>=2?(max/255)**2.5:0;
       bar.level+=(target-bar.level)*(target>bar.level ? .65 : .2);
       bar.peak=Math.max(bar.level,bar.peak-.025);
-      bar.el.style.setProperty('--level',Math.round(4+bar.level*88)+'%');
-      bar.el.style.setProperty('--peak',Math.round(4+bar.peak*88)+'%');
+      if(!onScreen)continue;
+      const level=Math.round(4+bar.level*88),peak=Math.round(4+bar.peak*88);
+      if(level!==bar.lastLevel)bar.el.style.setProperty('--level',level+'%');
+      if(peak!==bar.lastPeak)bar.el.style.setProperty('--peak',peak+'%');
+      bar.lastLevel=level;bar.lastPeak=peak;
     }
-    for(const mark of litMarks){
-      const glow=Math.round(bars[mark.band].level*10);
-      if(mark.glow===glow)continue;
-      mark.glow=glow;
-      mark.style.opacity=mark.base+glow/100;
-    }
+    bars.forEach((bar,i)=>starLevels[i]=bar.level);window.updateField?.();
   }
   function sync(){
     if(an&&!au.paused&&!au.ended&&!reduced.matches){
@@ -510,100 +514,98 @@ const litMarks=new Set();
     cancelAnimationFrame(frame);frame=0;
     for(const bar of bars){
       bar.level=bar.peak=0;
-      bar.el.removeAttribute('style');
+      bar.el.removeAttribute('style');bar.lastLevel=bar.lastPeak=null;
     }
-    for(const mark of litMarks){mark.style.opacity=mark.base;mark.glow=0}
+    starLevels.fill(0);window.updateField?.();
   }
   for(const event of ['playing','pause','ended','emptied','error'])au.addEventListener(event,sync);
   reduced.addEventListener('change',sync);
 })();
-// One continuous background. Only nearby marks drift, independently of pointer movement.
-(function(){
-  const box=document.getElementById('stars');
-  const visible=new IntersectionObserver(entries=>{
+// Ease a shared viewpoint toward the scroll and pointer position.
+(function depth(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const planes=[...document.querySelectorAll('.hero h1,.tracks .tr,.tiles .tile,.lists>.card,.services>.card,.tut>.vid,.yt .card,.book>.card:first-child')];
+  const clamp=n=>Math.max(-1,Math.min(1,n));
+  // Measure untransformed layout only when it changes. Reading projected bounds
+  // each frame feeds the previous tilt back into the next one.
+  const states=new Map(planes.map((el,i)=>[el,{i,lift:0}]));
+  let dirty=true,previous=0;
+  function measure(){
+    for(const [el,s] of states){
+      s.cx=el.offsetWidth/2;s.height=el.offsetHeight;s.cy=s.height/2;
+      for(let node=el;node;node=node.offsetParent){
+        s.cx+=node.offsetLeft;s.cy+=node.offsetTop;
+      }
+      s.rail=el.closest('.services,.tiles');
+    }
+    dirty=false;
+  }
+  let x=0,y=0,tx=0,ty=0,scroll=scrollY,raf=0,hover=null;
+  function render(now){
+    raf=0;
+    if(reduced.matches)return;
+    if(dirty)measure();
+    const dt=Math.min(48,now-previous);previous=now;
+    const w=innerWidth,h=innerHeight,small=w<760;
+    const ease=1-Math.exp(-dt/110);
+    x+=(tx-x)*ease;y+=(ty-y)*ease;scroll+=(scrollY-scroll)*(1-Math.exp(-dt/55));
+    const center=scroll+h*.52;
+    let easing=Math.abs(scroll-scrollY)>.3||Math.abs(tx-x)+Math.abs(ty-y)>.002;
+    const offsets=rails.map(el=>el.scrollLeft);
+    for(const el of visible){
+      const state=states.get(el),{i,cx,cy,height,rail}=state,hero=i===0;
+      const progress=clamp((cy-center)/(h*.54+height*.22));
+      const distance=Math.max(0,Math.abs(progress)-.24)/.76;
+      const tilt=distance*distance*Math.sign(progress);
+      const side=clamp((cx-(offsets[rails.indexOf(rail)]||0)-w/2)/(w*.45));
+      const near=hover===el&&!small;
+      let lift=state.lift;
+      lift+=((near?1:0)-lift)*(1-Math.exp(-dt/80));
+      state.lift=lift;
+      if(Math.abs(lift-(near?1:0))>.005)easing=true;
+      const pitch=hero?-y*5+progress*5:tilt*(small?13:19)-y*6*lift+3*(1-lift);
+      const yaw=hero?x*8:((small?(i%2?6:-6):-side*34)+(small?3:6)*progress)*(1-lift)+x*5*lift;
+      const z=hero?12-distance*80:20*lift-distance*distance*(small?88:135)-Math.abs(side)*58*(1-lift);
+      const rx='rotateX('+pitch.toFixed(2)+'deg)',ry='rotateY('+yaw.toFixed(2)+'deg)',tz='translateZ('+z.toFixed(1)+'px)';
+      const pose=hero?'perspective(1150px) '+rx+' '+ry+' '+tz:tz+' '+ry+' '+rx;
+      if(state.pose!==pose){el.style.transform=pose;state.pose=pose}
+      if(state.near!==near){el.classList.toggle('is-near',near);state.near=near}
+    }
+    if(easing)queue();
+  }
+  function queue(){if(!raf&&!reduced.matches)raf=requestAnimationFrame(render)}
+  function reset(){tx=ty=0;hover=null;queue()}
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches)return;
+    tx=clamp(2*e.clientX/innerWidth-1);ty=clamp(2*e.clientY/innerHeight-1);
+    hover=e.target.closest('.plane');queue();
+  },{passive:true});
+  document.addEventListener('mouseleave',reset);
+  addEventListener('scroll',()=>{hover=null;queue()},{passive:true});
+  function layout(){dirty=true;queue()}
+  addEventListener('resize',layout);
+  const resize=new ResizeObserver(layout);
+  resize.observe(document.body);
+  document.querySelectorAll('main section').forEach(el=>resize.observe(el));
+  const rails=[...document.querySelectorAll('.services,.tiles')];
+  rails.forEach(el=>el.addEventListener('scroll',queue,{passive:true}));
+  const visible=new Set();
+  const watch=new IntersectionObserver(entries=>{
     for(const e of entries){
-      e.target.classList.toggle('visible',e.isIntersecting);
-      if(e.isIntersecting)litMarks.add(e.target);
-      else {litMarks.delete(e.target);e.target.style.opacity=e.target.base;e.target.glow=0}
+      if(e.isIntersecting)visible.add(e.target);
+      else visible.delete(e.target);
     }
-  },{rootMargin:'180px'});
-  const grid=new Map(),G=200,key=(gx,gy)=>gx+','+gy;
-  let W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
-  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.y+dy).toFixed(1)}px) rotate(${s.r}deg)`}
-  // Reserve the full drift path, including marks from earlier page extensions.
-  function hasRoom(cx,cy,reach){
-    const gx=Math.floor(cx/G),gy=Math.floor(cy/G);
-    for(let a=gx-1;a<=gx+1;a++)for(let b=gy-1;b<=gy+1;b++){
-      const cell=grid.get(key(a,b));
-      if(!cell)continue;
-      for(const s of cell){
-        const dx=cx-s.x-s.w/2,dy=cy-s.y-s.w/2;
-        if(dx*dx+dy*dy<(reach+s.reach)**2)return false;
-      }
-    }
-    return true;
-  }
-  // Keep existing positions when a dropdown or the booking form changes height.
-  function fill(){
-    const width=box.clientWidth,height=box.clientHeight;
-    if(Math.abs(width-W)>16){
-      visible.disconnect();litMarks.clear();grid.clear();pushed.clear();box.replaceChildren();W=width;H=0;
-    }
-    if(height<=H)return;
-    const end=height+200,per=W<760?34:60,N=Math.round(per*(end-H)/innerHeight);
-    const fragment=document.createDocumentFragment();
-    for(let i=0;i<N;i++){
-      const im=new Image(),z=Math.pow(Math.random(),1.8),size=(W<760?10:12)+z*(W<760?44:58);
-      const g=size>40,w=g?size*1.13:size;
-      const radius=(18+z*25+Math.random()*8)*(W<760 ? .72 : 1);
-      const reach=w/2+radius+(W<760?6:9);
-      let x,y,placed=false;
-      for(let attempt=0;attempt<32;attempt++){
-        x=Math.random()*(W-w);y=H+Math.random()*(end-H);
-        if(hasRoom(x+w/2,y+w/2,reach)){placed=true;break}
-      }
-      if(!placed)continue;
-      im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
-      const st={el:im,x,y,w,reach,r:Math.random()*50-25};
-      im.style.width=w+'px';im.base=.16+z*.34;im.style.opacity=im.base;
-      im.band=Math.floor((1-Math.sqrt(z))*31);
-      // Larger foreground marks roam farther. Tilt each ellipse independently.
-      const minor=radius*(.48+Math.random()*.4),tilt=Math.random()*Math.PI;
-      const direction=Math.random()<.5?-1:1,period=42+Math.random()*24;
-      for(let n=0;n<8;n++){
-        const angle=direction*n*Math.PI/4;
-        const u=radius*Math.cos(angle),v=minor*Math.sin(angle);
-        const dx=u*Math.cos(tilt)-v*Math.sin(tilt),dy=u*Math.sin(tilt)+v*Math.cos(tilt);
-        im.style.setProperty('--orbit'+n,dx.toFixed(2)+'px '+dy.toFixed(2)+'px');
-      }
-      im.style.setProperty('--period',period+'s');
-      im.style.setProperty('--phase',-Math.random()*period+'s');
-      place(st,0,0);fragment.appendChild(im);visible.observe(im);
-      const k=key(Math.floor((x+w/2)/G),Math.floor((y+w/2)/G));
-      if(!grid.has(k))grid.set(k,[]);
-      grid.get(k).push(st);
-    }
-    box.appendChild(fragment);H=end;
-  }
-  fill();new ResizeObserver(fill).observe(box);
-  function update(){pend=false;const near=new Set();
-    const gx=Math.floor(px/G),gy=Math.floor(py/G);
-    for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=grid.get(key(gx+a,gy+b));if(!c)continue;
-      for(const s of c){
-        if(!s.el.classList.contains('visible'))continue;
-        const [dx,dy]=getComputedStyle(s.el).translate.split(' ').map(parseFloat);
-        const vx=s.x+s.w/2+(dx||0)-px,vy=s.y+s.w/2+(dy||0)-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr)continue;
-        const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);s.el.classList.add('mv');place(s,vx/d*k,vy/d*k);near.add(s)}}
-    for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!pushed.has(s))e.classList.remove('mv')},500)}
-    pushed=near}
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const mv=(x,y)=>{if(reduced.matches)return;px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
-  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv(e.clientX,e.clientY)},{passive:true});
-  addEventListener('touchstart',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
-  const off=()=>{px=py=-1e5;if(!pend){pend=true;requestAnimationFrame(update)}};
-  addEventListener('touchend',off,{passive:true});addEventListener('scroll',()=>{if(pushed.size&&matchMedia('(pointer:coarse)').matches)off()},{passive:true});
-  document.addEventListener('mouseleave',off);
+    queue();
+  },{rootMargin:'160px'});
+  planes.forEach(el=>{el.classList.add('plane');watch.observe(el)});
+  reduced.addEventListener('change',()=>{
+    for(const [el,state] of states){el.style.transform='';state.pose=null}
+    layout();reset();
+  });
+  queue();
 })();
 </script>
+<script src="sky-loader.js"></script>
+
 </body>
 </html>
