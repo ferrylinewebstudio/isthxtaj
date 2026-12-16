@@ -57,9 +57,15 @@ label{font-size:12px;letter-spacing:.04em}
 .tr b{font-weight:600}
 main,footer{position:relative;z-index:1}
 body{position:relative}
-#stars{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
+#stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #stars{contain:layout paint}
-#stars .ch{position:absolute;left:0;width:100%;content-visibility:auto;contain:strict}
+@keyframes drift{
+  0%,100%{translate:-3px 4px}
+  50%{translate:3px -4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #stars img.visible{animation:drift var(--period) ease-in-out var(--phase) infinite}
+}
 #stars img{position:absolute;left:0;top:0;user-select:none;pointer-events:none}
 #stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
 .eyebrow{color:var(--p2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -95,7 +101,7 @@ h2{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.02em;font-weight:800;line-h
 .lh a:hover{color:var(--t)}
 .lists p{padding:0 20px 14px;color:var(--m);font-size:14.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.services{display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
 .services .card{padding:22px 18px}
 .services h3{font-size:20px;margin-bottom:6px}
 .services p{color:var(--m);font-size:15px}
@@ -105,7 +111,24 @@ h2{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.02em;font-weight:800;line-h
 .inc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 .inc summary{cursor:pointer;color:var(--p2);font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .inc summary::-webkit-details-marker{display:none}
-.inc summary:after{content:"+";font-size:18px;line-height:1}.inc[open] summary:after{content:"\2212"}
+.inc summary:after{content:"+";font-size:18px;line-height:1}
+.inc[open] summary:after{transform:rotate(135deg)}
+@keyframes revealStep{
+  from{opacity:0;transform:translate(-6px,6px)}
+  to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .inc summary:after{transition:transform .32s cubic-bezier(.2,.8,.3,1.4)}
+  .inc[open] li{animation:revealStep .3s ease-out backwards}
+  .inc li:nth-child(2){animation-delay:55ms}
+  .inc li:nth-child(3){animation-delay:110ms}
+  .inc li:nth-child(4){animation-delay:165ms}
+  @supports (interpolate-size:allow-keywords){
+    .inc{interpolate-size:allow-keywords}
+    .inc::details-content{height:0;overflow:clip;transition:height .36s cubic-bezier(.22,.8,.3,1),content-visibility .36s allow-discrete}
+    .inc[open]::details-content{height:auto}
+  }
+}
 .inc ol{margin:8px 0 0 18px;color:var(--m);display:grid;gap:4px}
 .price{margin-top:14px;font-weight:700;color:var(--p2);font-size:14px}
 .book{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:36px;align-items:start}
@@ -246,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="services">
     <div class="card"><h3>Studio Session</h3><p>Record with isthxtaj? running the session.</p><div class="price">$50 / hour</div></div>
     <div class="card"><h3>Mixing</h3><p>Send your stems through and get your record mixed.</p><div class="rate"><span>Two track <small>(instrumental + vocals)</small></span><b>$60 + session time</b></div><div class="rate"><span>Stems <small>(full track mix)</small></span><b>$75 + session time</b></div></div>
-    <div class="card"><h3>Production</h3><p>A custom beat tailored to your liking. Work with isthxtaj? on bringing your vision to life.</p><div class="price">$275 + session time</div><details class="inc"><summary>What&rsquo;s included</summary><ol><li>Ideas / brainstorming</li><li>Beat production</li><li>Recording / tracking</li><li>Mix &amp; master</li></ol></details></div>
+    <div class="card"><h3>Production</h3><p>A custom beat tailored to your liking. Work with isthxtaj? on bringing your vision to life.</p><div class="price">$275 + session time</div><details class="inc" name="services"><summary>What&rsquo;s included</summary><ol><li>Ideas / brainstorming</li><li>Beat production</li><li>Recording / tracking</li><li>Mix &amp; master</li></ol></details></div>
     <div class="card"><h3>YouTube</h3><p>Check out mixing tutorials, track breakdowns, and music videos on his main channel.</p><div class="price"><a href="https://www.youtube.com/@isthxtaj" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div></div>
     <div class="card"><h3>Type Beats</h3><p>Hundreds of ready-made beats to choose from.</p><div class="price"><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Browse beats &rarr;</a></div></div>
   </div>
@@ -377,39 +400,49 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
       s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
-// Purple question-mark "stars" spread down the whole page, drawn once in page-height chunks.
-// Chunks off screen are skipped by the browser, and nothing animates while you scroll, so scrolling stays smooth.
-// Only marks near the cursor/finger slide away (CSS transition), then settle back.
+// One continuous background. Only nearby marks drift, independently of pointer movement.
 (function(){
   const box=document.getElementById('stars');
-  let S=[],grid=new Map(),W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
-  const G=200,CH=1200,key=(gx,gy)=>gx+','+gy;
-  function size(){W=document.documentElement.clientWidth;H=Math.max(document.body.scrollHeight,innerHeight);box.style.height=H+'px'}
-  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.ly+dy).toFixed(1)}px) rotate(${s.r}deg)`}
-  function build(){size();S=[];grid=new Map();pushed.clear();
-    const chunks=[],nc=Math.ceil(H/CH);
-    for(let c=0;c<nc;c++){const d=document.createElement('div');d.className='ch';d.style.top=c*CH+'px';d.style.height=Math.min(CH,H-c*CH)+'px';chunks.push(d)}
-    const per=W<760?34:60,N=Math.round(per*H/innerHeight);
-    for(let i=0;i<N;i++){const im=new Image();
-      const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58),g=w>40;
+  const visible=new IntersectionObserver(entries=>{
+    for(const e of entries)e.target.classList.toggle('visible',e.isIntersecting)
+  },{rootMargin:'180px'});
+  const grid=new Map(),G=200,key=(gx,gy)=>gx+','+gy;
+  let W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
+  function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.y+dy).toFixed(1)}px) rotate(${s.r}deg)`}
+  // Keep existing positions when a dropdown or the booking form changes height.
+  function fill(){
+    const width=box.clientWidth,height=box.clientHeight;
+    if(Math.abs(width-W)>16){
+      visible.disconnect();grid.clear();pushed.clear();box.replaceChildren();W=width;H=0;
+    }
+    if(height<=H)return;
+    const end=height+200,per=W<760?34:60,N=Math.round(per*(end-H)/innerHeight);
+    const fragment=document.createDocumentFragment();
+    for(let i=0;i<N;i++){
+      const im=new Image(),z=Math.pow(Math.random(),1.8),size=(W<760?10:12)+z*(W<760?44:58);
+      const g=size>40,w=g?size*1.13:size,x=Math.random()*(W-w),y=H+Math.random()*(end-H);
       im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
-      const y=Math.random()*(H-w),c=Math.min(nc-1,Math.floor(y/CH));
-      const st={el:im,x:Math.random()*(W-w),y,ly:y-c*CH,w:g?w*1.13:w,r:Math.random()*50-25};
-      im.style.width=st.w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
-      place(st,0,0);chunks[c].appendChild(im);S.push(st);
-      const k=key(Math.floor((st.x+w/2)/G),Math.floor((y+w/2)/G));(grid.get(k)||grid.set(k,[]).get(k)).push(st)}
-    box.replaceChildren(...chunks)}
-  build();let lw=W,lh=H;
-  new ResizeObserver(()=>{const w=document.documentElement.clientWidth,h=document.body.scrollHeight;
-    if(Math.abs(w-lw)>80||Math.abs(h-lh)>200){lw=w;lh=h;build()}}).observe(document.body);
+      const st={el:im,x,y,w,r:Math.random()*50-25};
+      im.style.width=w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
+      im.style.setProperty('--period',10+Math.random()*8+'s');
+      im.style.setProperty('--phase',-Math.random()*18+'s');
+      place(st,0,0);fragment.appendChild(im);visible.observe(im);
+      const k=key(Math.floor((x+w/2)/G),Math.floor((y+w/2)/G));
+      if(!grid.has(k))grid.set(k,[]);
+      grid.get(k).push(st);
+    }
+    box.appendChild(fragment);H=end;
+  }
+  fill();new ResizeObserver(fill).observe(box);
   function update(){pend=false;const near=new Set();
     const gx=Math.floor(px/G),gy=Math.floor(py/G);
     for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=grid.get(key(gx+a,gy+b));if(!c)continue;
       for(const s of c){const vx=s.x+s.w/2-px,vy=s.y+s.w/2-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr)continue;
         const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);s.el.classList.add('mv');place(s,vx/d*k,vy/d*k);near.add(s)}}
-    for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!near.has(s))e.classList.remove('mv')},500)}
+    for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!pushed.has(s))e.classList.remove('mv')},500)}
     pushed=near}
-  const mv=(x,y)=>{px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const mv=(x,y)=>{if(reduced.matches)return;px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv(e.clientX,e.clientY)},{passive:true});
   addEventListener('touchstart',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
   const off=()=>{px=py=-1e5;if(!pend){pend=true;requestAnimationFrame(update)}};
