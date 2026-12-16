@@ -41,8 +41,15 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#a084b7}
 .logo-mark::before{content:"";width:48%;height:48%;background:white;-webkit-mask:url(qm.svg) center/contain no-repeat;mask:url(qm.svg) center/contain no-repeat}
 .logo svg{width:94px;height:auto;fill:#a084b7}
-.package-note{width:fit-content;max-width:100%;padding:13px 24px;background:#21172eee;border:1px solid #e2c4ff38;border-radius:999px;box-shadow:inset 0 1px #ffffff08;margin:30px auto 0;text-align:center;text-wrap:balance;color:#decfe9;font-size:16px;letter-spacing:.015em}
-.package-note span{color:var(--p2);font-weight:700}
+.package-note{width:fit-content;max-width:100%;padding:13px 24px;background:#21172eee;border:1px solid #e2c4ff38;border-radius:999px;box-shadow:inset 0 1px #ffffff08;margin:30px auto 0;text-align:center;text-wrap:balance;color:#decfe9;font:400 clamp(19px,2.3vw,26px)/1.25 var(--fd)}
+@media(prefers-reduced-motion:no-preference){
+  .package-note.waiting{opacity:0}
+  .package-note.arrived{animation:pricingEntry .78s cubic-bezier(.18,.8,.24,1) both}
+}
+@keyframes pricingEntry{
+  from{opacity:0;transform:translateY(36px) perspective(600px) rotateX(-14deg) scale(.94)}
+  to{opacity:1;transform:none}
+}
 @media(max-width:380px){
   .logo{gap:6px}
   .logo svg{width:72px}
@@ -358,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="card"><h3>YouTube</h3><p>Check out mixing tutorials, track breakdowns, and music videos on his main channel.</p><div class="price"><a href="https://www.youtube.com/@isthxtaj" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div></div>
     <div class="card"><h3>Type Beats</h3><p>Hundreds of ready-made beats to choose from.</p><div class="price"><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Browse beats &rarr;</a></div></div>
   </div>
-  <p class="package-note"><span>*</span> Custom package pricing is available upon request.</p>
+  <p class="package-note">Custom package pricing is available upon request.</p>
 </div></section>
 
 <section id="youtube"><div class="wrap">
@@ -670,6 +677,17 @@ const starLevels=new Float32Array(32);
   });
   queue();
 })();
+// Reveal once, clear of the fixed preview player.
+if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const note=document.querySelector('.package-note');
+  const entry=new IntersectionObserver(([item])=>{
+    if(!item.isIntersecting)return;
+    note.classList.replace('waiting','arrived');
+    entry.disconnect();
+  },{rootMargin:'0px 0px -110px 0px',threshold:.15});
+  note.classList.add('waiting');
+  entry.observe(note);
+}
 </script>
 <script src="sky-loader.js"></script>
 
