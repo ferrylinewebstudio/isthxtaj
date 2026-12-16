@@ -78,11 +78,17 @@ body{position:relative}
 #stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #stars{contain:layout paint}
 @keyframes drift{
-  0%,100%{translate:-3px 4px}
-  50%{translate:3px -4px}
+  0%,100%{translate:var(--orbit0)}
+  12.5%{translate:var(--orbit1)}
+  25%{translate:var(--orbit2)}
+  37.5%{translate:var(--orbit3)}
+  50%{translate:var(--orbit4)}
+  62.5%{translate:var(--orbit5)}
+  75%{translate:var(--orbit6)}
+  87.5%{translate:var(--orbit7)}
 }
 @media(prefers-reduced-motion:no-preference){
-  #stars img.visible{animation:drift var(--period) ease-in-out var(--phase) infinite}
+  #stars img.visible{animation:drift var(--period) linear var(--phase) infinite}
 }
 #stars img{position:absolute;left:0;top:0;user-select:none;pointer-events:none}
 #stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
@@ -465,8 +471,18 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
       im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
       const st={el:im,x,y,w,r:Math.random()*50-25};
       im.style.width=w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
-      im.style.setProperty('--period',10+Math.random()*8+'s');
-      im.style.setProperty('--phase',-Math.random()*18+'s');
+      // Larger foreground marks roam farther. Tilt each ellipse independently.
+      const radius=(18+z*25+Math.random()*8)*(W<760 ? .72 : 1);
+      const minor=radius*(.48+Math.random()*.4),tilt=Math.random()*Math.PI;
+      const direction=Math.random()<.5?-1:1,period=42+Math.random()*24;
+      for(let n=0;n<8;n++){
+        const angle=direction*n*Math.PI/4;
+        const u=radius*Math.cos(angle),v=minor*Math.sin(angle);
+        const dx=u*Math.cos(tilt)-v*Math.sin(tilt),dy=u*Math.sin(tilt)+v*Math.cos(tilt);
+        im.style.setProperty('--orbit'+n,dx.toFixed(2)+'px '+dy.toFixed(2)+'px');
+      }
+      im.style.setProperty('--period',period+'s');
+      im.style.setProperty('--phase',-Math.random()*period+'s');
       place(st,0,0);fragment.appendChild(im);visible.observe(im);
       const k=key(Math.floor((x+w/2)/G),Math.floor((y+w/2)/G));
       if(!grid.has(k))grid.set(k,[]);
@@ -478,7 +494,10 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
   function update(){pend=false;const near=new Set();
     const gx=Math.floor(px/G),gy=Math.floor(py/G);
     for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=grid.get(key(gx+a,gy+b));if(!c)continue;
-      for(const s of c){const vx=s.x+s.w/2-px,vy=s.y+s.w/2-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr)continue;
+      for(const s of c){
+        if(!s.el.classList.contains('visible'))continue;
+        const [dx,dy]=getComputedStyle(s.el).translate.split(' ').map(parseFloat);
+        const vx=s.x+s.w/2+(dx||0)-px,vy=s.y+s.w/2+(dy||0)-py,d=Math.hypot(vx,vy)||1,Rr=120+s.w*1.5;if(d>=Rr)continue;
         const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);s.el.classList.add('mv');place(s,vx/d*k,vy/d*k);near.add(s)}}
     for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!pushed.has(s))e.classList.remove('mv')},500)}
     pushed=near}
