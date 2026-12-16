@@ -39,7 +39,7 @@ h2{color:#efe7ff;text-shadow:0 2px #885fa1,0 5px #342244}
 img.art-fallback{background:#30203e!important;object-fit:contain!important;padding:7px}
 /* Solid edges, without a light bloom. */
 header{backdrop-filter:none;background:#0b0812fa}
-.logo-mark{background:linear-gradient(145deg,#b99ad0,#8b67a8);box-shadow:inset 0 1px #e8d6f8,0 1px #785994,0 3px #503565}
+.logo-mark{box-shadow:0 1px #785994,0 3px #503565}
 .logo svg{filter:drop-shadow(0 1px #51386b)}
 .hero h1:not(.mesh) svg{fill:#bc9cda}
 .hero h1{transform-style:preserve-3d}
