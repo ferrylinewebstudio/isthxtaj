@@ -34,3 +34,14 @@ The song lists and the bottom player are built from Apple Music and SoundCloud I
 isthxtaj.com is registered at Porkbun. The site is hosted for free on GitHub Pages (Settings > Pages in this repository). Don't delete or edit the file named `CNAME`: it keeps the site connected to isthxtaj.com.
 
 Site by Ferryline Web Studio · ferrylinewebstudio@gmail.com
+
+## Automatic catalog updates
+
+The **Refresh music and video** workflow runs at 00:17, 06:17, 12:17 and 18:17 UTC, subject to GitHub scheduling delays. To refresh sooner, select Actions → Refresh music and video → Run workflow on main. GitHub can disable scheduled workflows after 60 days of inactivity in public repositories. Re-enable the workflow in Actions if needed.
+
+The generated listings in index.html come from scripts/sync.py. Edit the source URLs or artist ID there when changing accounts. Apple playlist URLs come from the playlist cover links. Keep the section markup and the single-line DB and LISTS declarations intact when updating the design.
+
+* Apple US artist lookup supplies six songs by release date, including songs from albums. The two public Apple playlists keep their own order. If Apple returns only part of a playlist the previous list is kept.
+* SoundCloud supplies six public tracks. Exact title matches by isthxtaj? in the Apple data use Apple previews. Other tracks open on SoundCloud. Apple songs without previews link to Apple Music.
+* The main YouTube channel supplies its latest video, excluding Shorts identified by their URLs. Titles determine the label and short description. Unrecognized titles use “Latest upload”.
+* Check the run log for warnings. If a public source fails, its previous listing stays visible and the other sources can still update. The workflow commits only changed HTML and requests a GitHub Pages rebuild.
