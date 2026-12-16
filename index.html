@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Reset only on refresh, preserving incoming section links and back/forward navigation.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  const previous = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      window.scrollTo({top: 0, behavior: "instant"});
+      history.scrollRestoration = previous;
+    });
+  }, {once: true});
+}
+</script>
 <title>isthxtaj? | Music Producer &middot; Mixing Engineer</title>
 <meta name="description" content="isthxtaj? is a music producer and mixing engineer. Hear his releases and credits, and book studio sessions, mixing and custom production.">
 <link rel="canonical" href="https://isthxtaj.com/">
