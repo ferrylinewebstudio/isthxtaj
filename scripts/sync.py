@@ -33,7 +33,7 @@ def video_label(title):
         (r'\b(tutorial|how to|tips|walkthrough|mixing|processing)\b', 'tutorial', 'Watch the latest tutorial from the studio.')]:
         if re.search(pattern, title, re.I):
             return 'Latest ' + kind, description
-    return 'Latest upload', 'Watch the newest upload from isthxtaj?.'.replace('?.','?')
+    return 'Latest upload', 'Watch the latest video from the main channel.'
 
 
 def youtube():
@@ -55,7 +55,141 @@ def youtube():
     video = json.JSONDecoder().raw_decode(page[match.end()-1:])[0]
     return video['videoId'], ''.join(r['text'] for r in video['title']['runs'])
 
-if __name__ == '__main__':
-    for url in [YT,SC+'/tracks','https://itunes.apple.com/lookup?id=1854192834&entity=song&limit=200&sort=recent&country=us','https://music.apple.com/us/playlist/produced-by-isthxtaj/pl.u-AkAm82bcE26AD4']:
-        try: print(url,youtube() if url==YT else len(get(url)))
-        except Exception as exc: print(url,exc)
+def lookup(ids):
+    url = 'https://itunes.apple.com/lookup?id='+ids+'&country=us'
+    return [x for x in json.loads(get(url))['results'] if x.get('kind')=='song']
+
+
+def song(x):
+    tid = str(int(x['trackId']))
+    return tid, dict(n=x['trackName'], a=x['artistName'],
+        art=x['artworkUrl100'].replace('100x100','200x200'), src=x.get('previewUrl',''),
+        url='https://music.apple.com/us/song/'+tid)
+
+
+def releases():
+    tracks = lookup(str(ARTIST)+'&entity=song&limit=200&sort=recent')
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    tracks = sorted((x for x in tracks if x['releaseDate'][:10]<=today),
+                    key=lambda x:x['releaseDate'],reverse=True)
+    seen = set()
+    result = {}
+    for x in tracks:
+        key = x['trackId']
+        if key not in seen:
+            seen.add(key)
+            tid, data = song(x)
+            result[tid] = data
+        if len(result)==6:
+            return result
+    raise ValueError('Incomplete artist listing')
+
+
+def meta(page,key):
+    return [html.unescape(v) for v in re.findall(r'<meta property="'+re.escape(key)+r'" content="([^"]+)"',page)]
+
+
+def playlist(url):
+    page = get(url)
+    count = int(meta(page,'music:song_count')[0])
+    ids = [int(u.split('/')[-1]) for u in meta(page,'music:song')]
+    if len(ids)!=count:
+        raise ValueError(f'Apple returned {len(ids)} of {count} tracks')
+    data = {}
+    for start in range(0,len(ids),50):
+        data.update(song(x) for x in lookup(','.join(map(str,ids[start:start+50]))))
+    cover = meta(page,'og:image')[0].replace('1200x630wp-60','600x600bb')
+    return ids, data, cover
+
+
+def soundcloud():
+    page=get(SC+'/tracks')
+    items=re.findall(r'<a itemprop="url" href="/isthatreallyaj/([\w-]+)">([^<]+)</a>.*?<time[^>]*>([^<]+)',page,re.S)
+    if not items:
+        raise ValueError('No SoundCloud tracks')
+    result={}
+    for slug,name,_ in sorted(items,key=lambda x:x[2],reverse=True)[:6]:
+        url=SC+'/'+slug
+        art=meta(get(url),'og:image')[0]
+        result['sc-'+slug]=dict(n=html.unescape(name),a='isthxtaj?',art=art,url=url,src='')
+    return result
+
+
+def replace_one(source,pattern,value):
+    changed,n=re.subn(pattern,lambda m:m[1]+value+m[2],source,count=1)
+    if n!=1:
+        raise ValueError('Missing template field: '+pattern)
+    return changed
+
+
+def feature_video(page):
+    vid,title=youtube()
+    if not re.fullmatch(r'[a-zA-Z0-9_-]{11}',vid) or not title.strip():
+        raise ValueError('Invalid video metadata')
+    label,description=video_label(title)
+    text=html.escape(title)
+    page=replace_one(page,r'(youtube-nocookie.com/embed/)[^"]+" title="[^"]*(" allow=)',vid+'" title="'+text)
+    return replace_one(page,r'(<div class="eyebrow">)Latest [^<]+</div><h3>[^<]*</h3><p class="lead">[^<]*(</p></div>)',
+                       label+'</div><h3>'+text+'</h3><p class="lead">'+description)
+
+
+def feature_sc(page,tid,track):
+    name=html.escape(track['n'])
+    page=replace_one(page,r'(data-l="sc" data-i="0" data-id=")[^"]+(")',tid)
+    page=replace_one(page,r'(data-i="0" data-id="sc-[^"]+"><img src=")[^"]+" alt="[^"]*(" loading=)',html.escape(track['art'])+'" alt="'+name+' artwork')
+    page=replace_one(page,r'(class="go scp" aria-label="Play )[^"]*(")',name)
+    page=replace_one(page,r'(<div class="eyebrow">Latest upload</div><h3>)[^<]*(</h3><p class="lead">Tap to listen)',name)
+    return replace_one(page,r'(<a class="btn sm" href="https://soundcloud.com/isthatreallyaj/)[^"]+(")',tid[3:])
+
+
+def run():
+    path=Path('index.html')
+    page=path.read_text()
+    old=page.split('const DB=',1)[1].split('\n',1)[0]
+    raw,order=old[:-1].rsplit(',LISTS=',1)
+    db,lists=json.loads(raw),json.loads(order)
+    failed=[]
+    for source in ['latest','produced','mixed','sc','youtube']:
+        try:
+            if source=='youtube':
+                page=feature_video(page)
+            elif source in ('mixed','produced'):
+                url=re.search('https://music.apple.com/us/playlist/'+source+'[^"]+',page)[0]
+                ids,items,cover=playlist(url)
+                if not all(str(i) in items or str(i) in db for i in ids):
+                    raise ValueError('Missing song metadata')
+                page=replace_one(page,'(<a class="pc" href="'+re.escape(url)+'"[^>]*><img src=")[^"]*(")',html.escape(cover))
+                db.update(items)
+                lists[source]=ids
+            elif source=='latest':
+                items=releases()
+                db.update(items)
+                lists[source]=list(map(int,items))
+            else:
+                items=soundcloud()
+                first=next(iter(items))
+                page=feature_sc(page,first,items[first])
+                db.update(items)
+                lists[source]=list(items)
+            print('Updated',source,len(lists.get(source,[])) if source!='youtube' else '')
+        except Exception as exc:
+            failed.append(source)
+            print('::warning::Retaining previous',source,'listing:',str(exc)[:200])
+    db={str(i):db[str(i)] for ids in lists.values() for i in ids}
+    for key,t in db.items():
+        if key.startswith('sc-'):
+            match=next((i for i,v in db.items() if i.isdigit() and v['a'].casefold()=='isthxtaj?' and v['n'].casefold()==t['n'].casefold()),None)
+            t['apple']=match
+            t['src']=db[match]['src'] if match else ''
+    def encode(obj):
+        return json.dumps(obj,sort_keys=True).replace('<',r'\u003c')
+    page=page.replace('const DB='+old,'const DB='+encode(db)+',LISTS='+encode(lists)+';')
+    path.write_text(page)
+    if failed:
+        print('Unchanged sources:',', '.join(failed))
+    if len(failed)==5:
+        sys.exit(1)
+
+
+if __name__=='__main__':
+    run()
