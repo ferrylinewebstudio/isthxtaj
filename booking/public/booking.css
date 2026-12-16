@@ -1,0 +1,49 @@
+#book{scroll-margin-top:66px;padding-top:38px}
+#bf[hidden],#receipt[hidden]{display:none}
+#book .book{margin-top:22px}
+#book h2{font-size:clamp(30px,4vw,44px)}
+#book .test{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 18px;font:12px var(--fm);color:#d8bdf3}
+#sample{font:inherit;font-weight:bold;text-decoration:underline;color:white;background:none;border:none;cursor:pointer}
+#bookingError{color:#ffb2b7;font-size:14px}
+#receipt{outline:none;overflow-wrap:anywhere}
+#receipt h3{font-size:clamp(23px,3vw,31px);margin:6px 0 18px;line-height:1.2}
+#receipt dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
+#receipt dd{text-align:right;font-weight:700}
+#receipt dt,#receipt p{color:var(--m);font-size:15px}
+#receipt dt:nth-child(3),#receipt dd:nth-child(4){color:#d9baff}
+#receipt .kind{font-size:19px;color:white;font-weight:700}
+#receipt .btn{margin:18px 10px 0 0}
+#receipt .who{margin-top:10px}
+#book .card{min-width:0}
+@media(max-width:760px){#book{scroll-margin-top:98px}.book>.card:last-child{grid-row:1}.book>.card{padding:18px}.book .row{min-width:0}#book .test{gap:6px}}
+
+/* Static artwork is the default for reduced-motion visitors. */
+.milestone{position:relative;display:grid;place-items:center;height:102px;pointer-events:none;overflow:clip}
+.medallion{position:relative;width:66px;height:66px;display:grid;place-items:center;color:#eddcff;border:1px solid #be9ce083;border-radius:50%;background:linear-gradient(140deg,#573c72,#281d38);box-shadow:inset 0 2px #fff1,0 4px #1d122b}
+.medallion svg{width:42px;overflow:visible}
+.medallion::after{content:"";position:absolute;inset:-7px;border:1px solid #cfacf338;border-radius:50%}
+.milestone.confirmed .medallion{background:linear-gradient(145deg,#e4cdff,#ad83da);color:#281632;box-shadow:inset 0 2px #fff6,0 4px #755199}
+.milestone+.eyebrow,.milestone~h3{text-align:center}
+.milestone i{position:absolute;left:50%;top:50%;opacity:0;width:13px;height:13px;margin:-6px;background:#dfbcff;mask:url(qm.svg) center/contain no-repeat}
+.milestone i:nth-child(odd){width:5px;height:5px;margin:-2px;mask:none;border-radius:50%;background:#f6e7ff}
+.declined .medallion{color:#ffd5df;background:linear-gradient(145deg,#61344f,#301e37);border-color:#f4a6bf80;box-shadow:inset 0 2px #fff1,0 4px #36182c}
+@keyframes settleDecline{from{opacity:0;transform:translateY(-9px) scale(.92)}65%{opacity:1;transform:translateY(2px)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .declined .medallion{animation:settleDecline .5s ease-out both}
+ .milestone.declined .tick{animation-duration:.24s;animation-delay:.2s}
+ .milestone.declined .tick+.tick{animation-delay:.39s}
+ .requested .flight{animation:sendRequest .72s cubic-bezier(.2,.8,.28,1.15) both}
+ .approved .medallion{animation:stampApproval .46s ease-out both}
+ .confirmed .medallion{animation:creditDeposit .65s cubic-bezier(.2,.8,.3,1.15) both}
+ .milestone .tick{stroke-dasharray:1;animation:drawCheck .42s .29s ease-out both}
+ .milestone .medallion::after{animation:echoRing .8s .18s ease-out both}
+ .milestone i{animation:scatterMarks .92s ease-out both}
+ .milestone~h3{animation:showTitle .35s ease-out both}
+}
+@keyframes sendRequest{from{opacity:0;transform:translate(-46px,29px) rotate(-25deg)}65%{opacity:1}to{transform:none}}
+@keyframes stampApproval{0%{opacity:0;transform:scale(1.35) rotate(-15deg)}65%{opacity:1;transform:scale(.91) rotate(2deg)}100%{transform:none}}
+@keyframes creditDeposit{from{opacity:0;transform:perspective(320px) rotateY(-95deg) scale(.7)}to{transform:none}}
+@keyframes drawCheck{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes echoRing{0%{opacity:0;transform:scale(.75)}55%{opacity:1;transform:scale(1.18)}100%{transform:none}}
+@keyframes scatterMarks{0%{opacity:0;transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4)) scale(.3)}35%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn))}}
+@keyframes showTitle{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
