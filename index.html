@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#a084b7}
 .logo-mark::before{content:"";width:48%;height:48%;background:white;-webkit-mask:url(qm.svg) center/contain no-repeat;mask:url(qm.svg) center/contain no-repeat}
 .logo svg{width:94px;height:auto;fill:#a084b7}
-.package-note{margin:30px auto 0;text-align:center;text-wrap:balance;color:var(--m);font-size:16px;letter-spacing:.015em}
+.package-note{width:fit-content;max-width:100%;padding:13px 24px;background:#21172eee;border:1px solid #e2c4ff38;border-radius:999px;box-shadow:inset 0 1px #ffffff08;margin:30px auto 0;text-align:center;text-wrap:balance;color:#decfe9;font-size:16px;letter-spacing:.015em}
 .package-note span{color:var(--p2);font-weight:700}
 @media(max-width:380px){
   .logo{gap:6px}
@@ -242,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .plane.is-near:not(h1){border-color:#bd96d76b;box-shadow:inset 0 1px #ead6ff30,0 5px 0 -2px #352643,0 20px 34px -12px #000c}
 }
 </style>
-<link rel="stylesheet" href="space.css?v=4">
+<link rel="stylesheet" href="space.css?v=6">
 <link rel="stylesheet" href="booking-motion.css">
 </head>
 <body>
@@ -289,9 +289,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <path d="M308.256,2.307c-.287,0-.573.001-.86.003-.17-.164-.389-.269-.658-.298-.12-.013-.229.039-.316.119-.004-.001-.007-.003-.01-.004-.066-.021-.133-.024-.199-.009-.067.003-.129.023-.186.059-.058.031-.105.074-.14.129-.015.016-.018.039-.03.057-.6.029-1.199.065-1.795.136-.002-.004-.001-.009-.004-.014-.022-.033-.043-.066-.065-.099-.031-.058-.074-.105-.129-.14-.048-.044-.105-.074-.17-.089-.015-.005-.029,0-.044-.002-.021-.238-.203-.478-.485-.511-.099-.011-.198-.005-.297-.013.078-.025.153-.055.233-.075.122-.032.246-.053.37-.074.577.013,1.153.053,1.722.145.314.051.548-.148.606-.388.752.019,1.502.088,2.246.24.628.128.897-.835.266-.964-2.383-.487-4.786-.248-7.166.108-.203-.02-.408-.019-.61.024-.11.023-.211.068-.312.112-.179.013-.358.023-.535.052-.031.005-.062.029-.093.046-.384.045-.767.09-1.151.135-.27.032-.497.207-.5.5-.003.246.232.531.5.5.416-.049.832-.097,1.248-.146.073.11.169.182.295.225.11.038.226.067.343.086-.012.278.16.575.48.532.014-.002.027-.004.041-.005.724.136,1.448.133,2.167-.006-.192.105-.299.352-.242.557.077.28.348.397.615.349,1.073-.193,2.161-.248,3.25-.266.017.005.034.009.051.014.046.035.094.068.158.08.051.01.091,0,.136-.001.038.008.074.023.112.03.066.021.133.024.199.009.039-.002.072-.021.108-.034.003,0,.006,0,.009.001.098.012.177-.016.247-.058.197-.024.393-.052.594-.051.644.001.644-.997,0-1Z"/>
   <path d="M260.302,88.811c-.857-.374-1.584-1.051-2.292-1.648-.371-.313-.736-.632-1.096-.957-.294-.266-.612-.535-.889-.827h0c-.026-.084-.081-.168-.15-.236-.089-.107-.177-.214-.265-.321-.172-.208-.529-.178-.707,0-.206.206-.173.498,0,.707.04.048.08.097.12.145.049.23.289.405.452.559.198.188.398.374.599.558.392.358.79.708,1.195,1.05.392.332.79.656,1.195.973.419.328.843.646,1.334.861.247.108.537.073.684-.179.124-.212.069-.576-.179-.684Z"/>
 </g></svg></h1>
-    <div class="role">Music Producer &middot; Mixing Engineer</div>
-    <p>Check out some of the New York-based producer&rsquo;s latest work &amp; lock in your studio session today.</p>
-    <div class="actions"><a class="btn" href="#book">Book a Studio Session</a><a class="btn ghost" href="#music">Listen</a></div>
+    <div class="intro">
+      <div class="location">New York</div>
+      <div class="role">Music Producer <span>Mixing Engineer</span></div>
+      <div class="actions"><a class="btn" href="#book">Book a Studio Session</a><a class="btn ghost" href="#music"><span aria-hidden="true"></span> Listen</a></div>
+    </div>
     <div class="socials">
       <a href="https://open.spotify.com/artist/2JPbz9aowML7n8Ctz76GJ1" target="_blank" rel="noopener">Spotify</a>
       <a href="https://music.apple.com/us/artist/isthxtaj/1854192834" target="_blank" rel="noopener">Apple Music</a>

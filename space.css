@@ -67,3 +67,36 @@ header{backdrop-filter:none;background:#0b0812fa}
 
 #sky{height:100vh;height:100lvh;contain:strict}
 @media(prefers-reduced-motion:reduce){.plane{transform:none!important}}
+
+/* Studio introduction */
+.hero .location{display:flex;align-items:center;gap:12px;justify-content:center;font:700 12px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:#d6b9ee}
+.location::before{content:"";width:32px;height:2px;background:#b894d8}
+.hero .role{margin-top:16px;font:400 clamp(32px,5vw,54px)/1.06 var(--fd);letter-spacing:-.035em;text-transform:none;color:#ffa6d6}
+.hero .role span{display:block;color:#fff}
+.hero .actions{margin-top:26px}
+.hero .ghost span{border-block:5px solid transparent;border-left:8px solid currentColor}
+.hero .socials{margin-top:32px}
+.hero .meter{width:min(calc(100% - 48px),1040px);bottom:14px}
+@media(min-width:850px){
+ .hero{padding:clamp(52px,10vh,130px) 0 122px;text-align:left}
+ .hero .inner{display:grid;grid-template-columns:54% 42%;justify-content:space-between;align-items:center}
+ .hero h1{width:100%;margin:0}
+ .hero .location,.hero .actions{justify-content:flex-start}
+ .hero .socials{grid-column:1/-1;align-items:center;margin-top:clamp(50px,8vh,88px);gap:clamp(10px,1.6vw,22px)}
+ .hero .socials::before,.hero .socials::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#be95e56b)}
+ .hero .socials::after{transform:scaleX(-1)}
+}
+@media(max-width:849px){
+ .hero h1{width:min(100%,490px);margin-bottom:18px}
+ .hero .location::after{content:"";width:32px;height:2px;background:#b894d8}
+ .hero .actions{margin-top:20px;gap:8px}
+ .hero .btn{padding:12px clamp(9px,4vw,22px);font-size:14px}
+ .hero .socials{max-width:420px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .hero .socials a{padding:9px 0;font-size:clamp(11px,3vw,13px)}
+}
+@media(min-width:850px) and (max-width:990px){
+ .hero .btn{padding-inline:16px;font-size:14px}
+}
+@media(max-width:360px){
+ .hero .btn{padding-inline:10px;font-size:13px}
+}
