@@ -261,6 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .tracks .plane img{box-shadow:0 6px 12px #0008}
   .plane.is-near:not(h1){border-color:#bd96d76b;box-shadow:inset 0 1px #ead6ff30,0 5px 0 -2px #352643,0 20px 34px -12px #000c}
 }
+#bf .btn, a.btn[href="#book"]{background:#39264d;border:1px solid #9676b4;color:#f6edff}#bf .btn:hover,a.btn[href="#book"]:hover{background:#513570}#bf #ok{background:#20172d;color:#f4effa}
 </style>
 <link rel="stylesheet" href="space.css?v=8">
 <link rel="stylesheet" href="booking-motion.css">
@@ -389,7 +390,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="card"><ul class="steps">
       <li><b>1</b><span>Choose your desired service, date, and time that works for you.</span></li>
       <li><b>2</b><span>Add your contact info along with a little info on what you&rsquo;re working on.</span></li>
-      <li><b>3</b><span>After approval, a minimum $50 deposit secures your booking.</span></li>
+      <li><b>3</b><span>After approval, secure your booking with a deposit of at least $50 or pay in full. Any deposit counts toward your total.</span></li>
     </ul>
     <div class="contact" id="contact"><div class="eyebrow">Reach him directly</div>
       <a href="tel:+19293796628">(929) 379-6628</a>
@@ -404,9 +405,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <p class="hint" style="margin-top:8px">Available Mon&ndash;Fri 8&ndash;11 PM, Sat &amp; Sun 10 AM&ndash;11 PM.</p></div>
         <label id="dlw" class="hide">Deadline date<input type="date" id="dl"></label>
         <div class="row"><label id="lenw">Length<select id="slen"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4+ hours</option></select></label><label>Artist name<input maxlength="120" placeholder="Your artist name"></label></div>
-        <div class="row"><label>Your name<input required maxlength="120" placeholder="Full name"></label><label>Email<input type="email" autocomplete="email" required maxlength="254" placeholder="Your email"></label></div><div><label>Phone (optional)<input type="tel" maxlength="32" autocomplete="tel"></label></div>
+        <div class="row"><label>Your name<input required maxlength="120" placeholder="Full name"></label><label>Email<input type="email" autocomplete="email" required maxlength="254" placeholder="Your email"></label></div><div><label>Phone (optional)<input type="tel" id="booking-phone" maxlength="32" autocomplete="tel"></label></div>
         <label>Project details<textarea maxlength="2400" placeholder="What are you working on? Links to references or demos help."></textarea></label>
-        <div class="cf-turnstile" data-size="flexible" data-action="booking" data-sitekey="0x4AAAAAAGzVj55MomgWdAEx"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><button class="btn" type="submit">Request Booking</button>
+        <div class="cf-turnstile" data-theme="dark" data-size="flexible" data-action="booking" data-sitekey="0x4AAAAAAGzVj55MomgWdAEx"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><button class="btn" type="submit">Request Booking</button>
         <div class="ok" id="ok" role="status" tabindex="-1">
           <div class="milestone requested" aria-hidden="true"><div class="medallion"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="flight" d="M7 21 40 7 27 41l-6-15-14-5Zm14 5L40 7"/></svg></div></div>
           </div>
@@ -441,7 +442,7 @@ bookingForm.addEventListener('submit',async e=>{
     if(l.closest('.hide'))return;
     const el=l.querySelector('input,select,textarea');
     if(!el?.value||el.type==='email')return;
-    lines.push(l.firstChild.textContent.trim()+': '+(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value));
+    lines.push((el.type==='tel'?'Phone':l.firstChild.textContent.trim())+': '+(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value));
   });
   const booking={email:f.querySelector('[type=email]').value.trim(),details:lines.join('\n')};
   if(JSON.stringify(booking)!==lastBooking){
@@ -456,7 +457,7 @@ bookingForm.addEventListener('submit',async e=>{
     const r=await fetch('https://isthxtaj-booking.isthxtaj.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...booking,token,id:requestId}),signal:AbortSignal.timeout(26000)});
     if(!r.ok)throw Error();
     const {receipt}=await r.json();
-    show('Request submitted. Your booking is pending approval. No deposit is due yet.'+(receipt?'':' Your email receipt could not be confirmed. Please do not resubmit.'));
+    show('Request submitted. Your booking is pending approval. No payment is due yet. Once approved, you can pay a deposit or the full amount.'+(receipt?'':' Your email receipt could not be confirmed. Please do not resubmit.'));
     f.reset();document.getElementById('stype').dispatchEvent(new Event('change'));document.getElementById('sdate').dispatchEvent(new Event('change'));
   }catch{
     show('We couldn’t confirm your request. Please retry or email isthxtaj@gmail.com directly.');
