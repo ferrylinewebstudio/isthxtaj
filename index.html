@@ -210,6 +210,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .player button:hover{color:var(--t)}
 .player .pp{width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;font-size:16px;flex:0 0 44px}
 .player .pp:hover{color:#fff;background:#8a6ea3}
+.player #previewPrompt{display:none}
+.player.idle:not(.min) #previewPrompt{display:block;flex:1;text-align:left;color:var(--t);font-family:inherit;font-weight:700;font-size:16px}
+.player.idle img,.player.idle .meta,.player.idle #nx{display:none}
 .player.min{left:auto;right:12px;width:auto;padding:8px}
 .player.min img,.player.min .meta,.player.min #nx{display:none}
 @media (max-width:1000px) and (min-width:761px){.services{grid-template-columns:repeat(5,minmax(170px,1fr));overflow-x:auto}}
@@ -400,7 +403,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer><div class="wrap"><span>&copy; isthxtaj? &middot; Music Producer | Mixing Engineer &middot; <a href="tel:+19293796628">(929) 379-6628</a> &middot; <a href="mailto:isthxtaj@gmail.com">isthxtaj@gmail.com</a></span><span>Site by Ferryline Web Studio &middot; <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span></div></footer>
 
-<div class="player" id="pl">
+<div class="player idle" id="pl">
+  <button id="previewPrompt" type="button">Tap to preview</button>
   <img id="art" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">
   <div class="meta"><b id="tt">spacecreator</b><small><span id="ar">isthxtaj?</span> &middot; preview &middot; <a id="am" href="https://music.apple.com/us/artist/isthxtaj/1854192834" target="_blank" rel="noopener">Apple Music &#8599;</a></small><canvas id="miniMeter" width="640" height="36" aria-hidden="true"></canvas><div class="prog"><i id="pf"></i></div></div>
   <button id="pp" class="pp" aria-label="Play">&#9654;</button>
@@ -464,7 +468,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('.tr');if(!r||e.t
   queue=L;qi=i;load();play()});
 function mark(){document.querySelectorAll('.tr').forEach(r=>{if(!DB[r.dataset.id].src)return;const on=(DB[r.dataset.id].apple||r.dataset.id)==(cur().apple||queue[qi])&&!au.paused;r.classList.toggle('on',on);r.querySelector('.go').innerHTML=on?'&#10074;&#10074;':'&#9654;'})}
 function show(){const t=cur();tt.textContent=t.n;ar.textContent=t.a;art.src=t.art;am.href=t.apple?DB[t.apple].url:t.url}
-function load(){if(!cur())return;au.src=cur().src;show()}
+function load(){if(!cur())return;au.src=cur().src;if(!pl.classList.contains("idle"))show()}
 // Refresh preview links from Apple in case they change.
 fetch('https://itunes.apple.com/lookup?id='+Object.keys(DB).filter(id=>/^\d+$/.test(id)).join(',')+'&country=us').then(r=>r.json()).then(j=>{
   j.results.forEach(x=>{const t=DB[x.trackId];if(t&&x.previewUrl)t.src=x.previewUrl});
@@ -475,6 +479,11 @@ function ensureAudio(){if(ctx)return;const C=window.AudioContext||window.webkitA
   ctx=new C();an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.6;freq=new Uint8Array(an.frequencyBinCount);
   ctx.createMediaElementSource(au).connect(an);an.connect(ctx.destination)}
 function play(){ensureAudio();if(ctx&&ctx.state==='suspended')ctx.resume();au.play().catch(()=>{})}
+document.getElementById('previewPrompt').onclick=()=>pp.click();
+au.addEventListener('playing',()=>{
+  show();
+  pl.classList.remove('idle');
+},{once:true});
 const next=()=>{if(!queue.length)return;qi=(qi+1)%queue.length;load();play()};
 pp.onclick=()=>{if(cur())au.paused?play():au.pause()};
 document.getElementById('nx').onclick=next;
