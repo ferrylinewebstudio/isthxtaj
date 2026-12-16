@@ -179,60 +179,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .hero{padding:80px 0 100px}
   .role{font-size:10.5px;letter-spacing:.14em}
 }
-/* Leave room for the record and the spectrum on separate axes. */
-.hero{text-align:left;padding:clamp(76px,9vw,150px) 0 130px}
-.hero p{margin-left:0;max-width:min(50vw,460px)}
-.hero .actions,.hero .socials{justify-content:flex-start}
-.hero .socials{max-width:540px}
-.record{position:absolute;right:6%;top:38%;translate:0 -50%;width:min(32vw,360px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
-  background:repeating-radial-gradient(circle,transparent 0 3px,#dcc1ff15 4px 5px),
-    conic-gradient(from 25deg,#15111d,#493953 14%,#100e17 26% 48%,#493953 64%,#100e17 76%,#15111d);
-  box-shadow:0 0 0 1px #ceafff40,0 22px 90px #9865c63b}
-.record .avatar{width:46%;height:auto;aspect-ratio:1;object-fit:cover}
-.bars{left:42%;height:86px;opacity:.64}
-#stars img{transition:scale .14s ease-out,opacity .14s ease-out}
-#stars img.mv{transition:transform .45s cubic-bezier(.2,.7,.3,1),scale .14s ease-out,opacity .14s ease-out}
-@media(min-width:761px){
-  section{padding:clamp(88px,8vw,140px) 0}
-  #music .wrap,#youtube .wrap{max-width:1000px;padding-left:6%}
-  #music .tracks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:50px}
-  .tracks .tr:nth-child(3n+2){transform:translateY(-26px)}
-  #soundcloud .wrap,#book .wrap{padding-right:min(9vw,120px)}
-  #soundcloud .tut{grid-template-columns:1fr 1.45fr;gap:6%}
-  #soundcloud .vid{order:2}
-  #credits .wrap> :is(.eyebrow,h2,.lead),#services .wrap> :is(.eyebrow,h2,.lead){margin-left:12%}
-  .lists{gap:32px;align-items:start}
-  .lists .card+ .card{margin-top:64px}
-  .book>.card:first-child{margin-top:46px}
-  .tut{gap:5%}
-}
-@media(min-width:1001px){
-  .services .card:nth-child(even){transform:translateY(32px)}
-}
-@media(min-width:761px) and (max-width:960px){
-  .nav{height:auto;flex-wrap:wrap;padding-block:10px;row-gap:8px}
-  .links{order:3;width:100%;justify-content:space-between}
-  #music .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tracks .tr:nth-child(3n+2){transform:none}
-  .tracks .tr:nth-child(even){transform:translateY(22px)}
-}
-@media(max-width:920px){
-  .links{gap:12px}
-  .hero .socials{max-width:420px}
-}
-@media(max-width:760px){
-  .record{position:relative;top:auto;right:auto;translate:none;margin:-28px 6% -12px auto;width:clamp(108px,30vw,168px)}
-  .hero h1{margin-top:0;font-size:clamp(52px,14vw,80px)}
-  .hero p{max-width:94%}
-  .bars{left:14%;height:62px;gap:5px}
-  #music .wrap> :is(.eyebrow,h2,.lead),#credits .wrap> :is(.eyebrow,h2,.lead),#youtube .wrap> :is(.eyebrow,h2){margin-left:8%}
-  .tracks .tr:nth-child(odd){margin-right:5%}
-  .tracks .tr:nth-child(even){margin-left:5%}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  #stars img,.bars span{transition:none!important}
-}
 </style>
 </head>
 <body>
@@ -248,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="hero">
   <div class="bars idle" aria-hidden="true"></div>
   <div class="wrap inner">
-    <div class="record"><img class="avatar" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="isthxtaj? logo"></div>
+    <img class="avatar" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="isthxtaj? logo">
     <h1>isthxtaj?</h1>
     <div class="role">Music Producer &middot; Mixing Engineer</div>
     <p>Check out some of the New York-based producer&rsquo;s latest work &amp; lock in your studio session today.</p>
@@ -421,64 +367,35 @@ pp.onclick=()=>au.paused?play():au.pause();
 document.getElementById('nx').onclick=next;
 document.getElementById('mn').onclick=function(){pl.classList.toggle('min');this.innerHTML=pl.classList.contains('min')?'&#9835;':'&ndash;'};
 au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute('aria-label','Pause');b.classList.remove('idle');mark()});
-au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');mark()});
+au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');bars.forEach(s=>s.style.height='8%');mark()});
 au.addEventListener('ended',next);
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // Map 26 bars across ~40 Hz-11 kHz on a log scale, so the low end spreads over more bars.
 const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/bars.length));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const levels=new Float32Array(bars.length);
-let paintMarks, lastFrame=-Infinity;
-function resetMotion(){
-  bars.forEach(s=>s.style.height='8%');
-  paintMarks?.(true);
-}
-au.addEventListener('pause',resetMotion);
-au.addEventListener('emptied',resetMotion);
-reduced.addEventListener('change',resetMotion);
-(function tick(now=0){
-  if(an&&!au.paused&&!reduced.matches&&now-lastFrame>=32){lastFrame=now;an.getByteFrequencyData(freq);
+(function tick(){
+  if(an&&!au.paused){an.getByteFrequencyData(freq);
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
-      levels[i]=Math.pow(m/255,2.2+(1-i/bars.length)*.8);
-      s.style.height=Math.round(5+88*levels[i])+'%'});
-    paintMarks();
-  }
+      s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
-// Scale independently of the pointer transform, updating only visible marks.
+// Purple question-mark "stars" spread down the whole page, drawn once in page-height chunks.
+// Chunks off screen are skipped by the browser, and nothing animates while you scroll, so scrolling stays smooth.
+// Only marks near the cursor/finger slide away (CSS transition), then settle back.
 (function(){
   const box=document.getElementById('stars');
   let S=[],grid=new Map(),W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
   const G=200,CH=1200,key=(gx,gy)=>gx+','+gy;
   function size(){W=document.documentElement.clientWidth;H=Math.max(document.body.scrollHeight,innerHeight);box.style.height=H+'px'}
   function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.ly+dy).toFixed(1)}px) rotate(${s.r}deg)`}
-  const visible=new Set();
-  function pulse(s,level){
-    s.el.style.scale=String(1+level*.48);
-    s.el.style.opacity=String(s.base+level*.32);
-  }
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      const s=entry.target.mark;
-      if(entry.isIntersecting)visible.add(s);
-      else{visible.delete(s);pulse(s,0)}
-    }
-  });
-  paintMarks=reset=>{
-    for(const s of visible)pulse(s,reset?0:levels[s.band]);
-  };
-  function build(){observer.disconnect();visible.clear();size();S=[];grid=new Map();pushed.clear();
+  function build(){size();S=[];grid=new Map();pushed.clear();
     const chunks=[],nc=Math.ceil(H/CH);
     for(let c=0;c<nc;c++){const d=document.createElement('div');d.className='ch';d.style.top=c*CH+'px';d.style.height=Math.min(CH,H-c*CH)+'px';chunks.push(d)}
-    const per=W<760?22:42,N=Math.round(per*H/innerHeight);
+    const per=W<760?34:60,N=Math.round(per*H/innerHeight);
     for(let i=0;i<N;i++){const im=new Image();
       const z=Math.pow(Math.random(),1.8),w=(W<760?10:12)+z*(W<760?44:58),g=w>40;
       im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
       const y=Math.random()*(H-w),c=Math.min(nc-1,Math.floor(y/CH));
       const st={el:im,x:Math.random()*(W-w),y,ly:y-c*CH,w:g?w*1.13:w,r:Math.random()*50-25};
-      st.base=.12+z*.25;
-      st.band=Math.min(bars.length-1,Math.floor((1-Math.sqrt(z))*bars.length));
-      im.mark=st;observer.observe(im);
-      im.style.width=st.w+'px';pulse(st,0);
+      im.style.width=st.w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
       place(st,0,0);chunks[c].appendChild(im);S.push(st);
       const k=key(Math.floor((st.x+w/2)/G),Math.floor((y+w/2)/G));(grid.get(k)||grid.set(k,[]).get(k)).push(st)}
     box.replaceChildren(...chunks)}
@@ -492,7 +409,7 @@ reduced.addEventListener('change',resetMotion);
         const k=Math.pow(1-d/Rr,1.6)*(60+(70-s.w)*1.1);s.el.classList.add('mv');place(s,vx/d*k,vy/d*k);near.add(s)}}
     for(const s of pushed)if(!near.has(s)){place(s,0,0);const e=s.el;setTimeout(()=>{if(!near.has(s))e.classList.remove('mv')},500)}
     pushed=near}
-  const mv=(x,y)=>{if(reduced.matches)return;px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
+  const mv=(x,y)=>{px=x+scrollX;py=y+scrollY;if(!pend){pend=true;requestAnimationFrame(update)}};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv(e.clientX,e.clientY)},{passive:true});
   addEventListener('touchstart',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
   const off=()=>{px=py=-1e5;if(!pend){pend=true;requestAnimationFrame(update)}};
