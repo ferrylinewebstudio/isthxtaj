@@ -71,7 +71,7 @@ header{backdrop-filter:none;background:#0b0812fa}
 /* Studio introduction */
 .hero .location{display:flex;align-items:center;gap:12px;justify-content:center;font:700 12px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:#d6b9ee}
 .location::before{content:"";width:32px;height:2px;background:#b894d8}
-.hero .role{margin-top:16px;font:400 clamp(32px,5vw,54px)/1.06 var(--fd);letter-spacing:-.035em;text-transform:none;color:#ffa6d6}
+.hero .role{margin-top:16px;font:400 clamp(32px,5vw,54px)/1.06 var(--fd);letter-spacing:-.035em;text-transform:none;color:var(--p)}
 .hero .role span{display:block;color:#fff}
 .hero .actions{margin-top:26px}
 .hero .ghost span{border-block:5px solid transparent;border-left:8px solid currentColor}
