@@ -1,0 +1,37 @@
+name: Refresh music and video
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sync.yml', 'scripts/sync.py']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: refresh-media
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public catalogs
+        id: feeds
+        continue-on-error: true
+        run: python3 scripts/sync.py
+      - name: Save changed content and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add index.html
+            git commit -m 'Update public music and video listings'
+            git push
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - if: steps.feeds.outcome == 'failure'
+        run: exit 1
