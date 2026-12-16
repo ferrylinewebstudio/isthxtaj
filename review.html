@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://isthxtaj-booking.isthxtaj.workers.dev; base-uri 'none'; form-action 'none'">
 <title>Booking review · isthxtaj?</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3f9;color:#251830;font:16px/1.5 system-ui}main{max-width:550px;margin:5vh auto;padding:24px}section{background:white;border-radius:22px;padding:clamp(18px,5vw,32px);box-shadow:0 14px 50px #47336712}img{width:105px;display:block;margin:auto auto 25px}h1{font-size:26px;letter-spacing:-.8px;margin:0 0 14px}h2{font-size:18px}input,button{font:inherit;border-radius:12px;padding:13px;width:100%;margin:6px 0 10px;border:1px solid #d9d1e3;min-width:0}button{background:#513570;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.5}.light{background:#f6f2fa;color:#513570}.deny{background:white;color:#953939}small,label{font-size:14px;color:#624d76}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}pre{background:#f7f5fa;padding:15px;border-radius:14px;font-size:14px}a{color:#513570}#status{font-weight:600}summary{cursor:pointer;margin:14px 0}footer{text-align:center;padding:18px;font-size:14px}
+<meta name="theme-color" content="#0b0910"><style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#291b38,transparent 65%),#0b0910;min-height:100vh;color:#f4f1fa;font:16px/1.5 system-ui}main{max-width:550px;margin:5vh auto;padding:24px}section{background:#1a1522;border:1px solid #473555;border-radius:22px;padding:clamp(18px,5vw,32px);box-shadow:0 14px 50px #0005}img{width:105px;display:block;margin:auto auto 25px}h1{font-size:26px;letter-spacing:-.8px;margin:0 0 14px}h2{font-size:18px}input,button{font:inherit;border-radius:12px;padding:13px;width:100%;margin:6px 0 10px;border:1px solid #594668;min-width:0}input{color:#f4f1fa;background:#100d16}button{border-color:#9676b4;background:#39264d;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.5}.light{background:#271e34;color:#e3cff9}.deny{background:#2c1825;color:#ffbdc6;border-color:#83435c}small,label{font-size:14px;color:#cbb8dc}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}pre{background:#100d16;padding:15px;border-radius:14px;font-size:14px}a{color:#d7b9f5}button:hover{filter:brightness(1.25)}:focus-visible{outline:2px solid #d7b9f5;outline-offset:2px}#status{color:#dfcafa}#status{font-weight:600}summary{cursor:pointer;margin:14px 0}footer{text-align:center;padding:18px;font-size:14px}
 </style></head><body><main><img src="/logo-circle.svg" alt="isthxtaj?"><section>
 <small>ISTHXTAJ? &nbsp; / &nbsp; BOOKINGS</small><h1 id="title">Private booking review</h1>
 <div id="panel"></div><p id="status" role="status"></p></section>
@@ -35,9 +36,9 @@ function render(b){
  if(!owner){
   add('p','Estimated total $'+b.total+' · Minimum deposit $50');
   if(b.state==='Proposed'){
-   add('p','Accept to receive your deposit link by email. Your time is secured after payment.');
+   add('p','Accept to receive a payment link by email. '+(b.total===50?'Your $50 payment covers the full booking.':'Pay a deposit of at least $50 or the full $'+b.total+' to secure your booking.')+'');
    button('Accept new date',()=>run('accept'));button('Ask for another time',()=>run('change'),'light');
-  }else add('p',b.state==='Approved'?'Check your email for the deposit link.':'Your request for a different time was sent to the studio.');
+  }else add('p',b.state==='Approved'?'Check your email for the payment link.':'Your request for a different time was sent to the studio.');
   return
  }
  if(b.state==='Approved'){
@@ -45,11 +46,11 @@ function render(b){
   const paid=field('Amount received ($)','number');paid.min=50;paid.max=b.total;paid.step='.01';
   button('Confirm payment & email client',()=>{if(confirm('Confirm you received $'+paid.value+' and secure this booking?'))run('paid',{amount:+paid.value})});return
  }
- if(b.state==='Confirmed'){add('p','Paid $'+b.paid+' · Balance $'+(b.total-b.paid).toFixed(2));return}
+ if(b.state==='Confirmed'){add('p',b.paid===b.total?'Paid in full · $'+b.total:'Paid $'+b.paid+' · Balance $'+(b.total-b.paid).toFixed(2));return}
  if(b.state==='Declined')return;
  const total=field('Estimated total including session time ($)','number',b.total||'');total.min=50;total.step='.01';
- add('small','Check availability and pricing before sending. The $50 minimum deposit counts toward the total.');
- if(b.state!=='Proposed'&&b.state!=='Change requested')button('Approve & send deposit link',()=>{if(confirm('Approve the displayed date for $'+total.value+' and email the deposit link?'))run('approve',{total:+total.value})});
+ add('small','Check availability and pricing before sending. Clients can pay a minimum $50 deposit or the full amount.');
+ if(b.state!=='Proposed'&&b.state!=='Change requested')button('Approve & send payment link',()=>{if(confirm('Approve the displayed date for $'+total.value+' and email the payment link?'))run('approve',{total:+total.value})});
  add('h2','Offer another date');const date=field('New date','date'),time=b.time?field('Start time · New York','time'):null;
  if(time)time.step=1800;
  button('Send reschedule offer',()=>{if(confirm('Send this proposed date and price to the client?'))run('propose',{date:date.value,time:time?.value,total:+total.value})},'light');
