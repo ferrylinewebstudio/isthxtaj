@@ -457,6 +457,19 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
   const grid=new Map(),G=200,key=(gx,gy)=>gx+','+gy;
   let W=0,H=0,pushed=new Set(),px=-1e5,py=-1e5,pend=false;
   function place(s,dx,dy){s.el.style.transform=`translate(${(s.x+dx).toFixed(1)}px,${(s.y+dy).toFixed(1)}px) rotate(${s.r}deg)`}
+  // Reserve the full drift path, including marks from earlier page extensions.
+  function hasRoom(cx,cy,reach){
+    const gx=Math.floor(cx/G),gy=Math.floor(cy/G);
+    for(let a=gx-1;a<=gx+1;a++)for(let b=gy-1;b<=gy+1;b++){
+      const cell=grid.get(key(a,b));
+      if(!cell)continue;
+      for(const s of cell){
+        const dx=cx-s.x-s.w/2,dy=cy-s.y-s.w/2;
+        if(dx*dx+dy*dy<(reach+s.reach)**2)return false;
+      }
+    }
+    return true;
+  }
   // Keep existing positions when a dropdown or the booking form changes height.
   function fill(){
     const width=box.clientWidth,height=box.clientHeight;
@@ -468,12 +481,19 @@ const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/
     const fragment=document.createDocumentFragment();
     for(let i=0;i<N;i++){
       const im=new Image(),z=Math.pow(Math.random(),1.8),size=(W<760?10:12)+z*(W<760?44:58);
-      const g=size>40,w=g?size*1.13:size,x=Math.random()*(W-w),y=H+Math.random()*(end-H);
+      const g=size>40,w=g?size*1.13:size;
+      const radius=(18+z*25+Math.random()*8)*(W<760 ? .72 : 1);
+      const reach=w/2+radius+(W<760?6:9);
+      let x,y,placed=false;
+      for(let attempt=0;attempt<32;attempt++){
+        x=Math.random()*(W-w);y=H+Math.random()*(end-H);
+        if(hasRoom(x+w/2,y+w/2,reach)){placed=true;break}
+      }
+      if(!placed)continue;
       im.src=g?'qmg.svg':'qm.svg';im.alt='';im.decoding='async';
-      const st={el:im,x,y,w,r:Math.random()*50-25};
+      const st={el:im,x,y,w,reach,r:Math.random()*50-25};
       im.style.width=w+'px';im.style.opacity=(.16+z*.34).toFixed(2);
       // Larger foreground marks roam farther. Tilt each ellipse independently.
-      const radius=(18+z*25+Math.random()*8)*(W<760 ? .72 : 1);
       const minor=radius*(.48+Math.random()*.4),tilt=Math.random()*Math.PI;
       const direction=Math.random()<.5?-1:1,period=42+Math.random()*24;
       for(let n=0;n<8;n++){
