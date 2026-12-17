@@ -1,0 +1,46 @@
+{
+  "received": {
+    "subject": "Booking Request Received",
+    "heading": "Request received",
+    "body": "Thanks for submitting your booking request! I'll review your requested date and time and get back to you shortly to confirm availability. No deposit is required until your request is approved.\n\n- aj",
+    "footer": "After approval, you can pay in full or put down at least $50 toward your total."
+  },
+  "declined": {
+    "subject": "Booking update",
+    "heading": "Booking update",
+    "body": "I can’t take this booking. No payment is due. Thanks for reaching out!\n\n- aj",
+    "button": "Request another session"
+  },
+  "proposed": {
+    "subject": "Can we reschedule?",
+    "heading": "Can we reschedule?",
+    "body": "I can offer the date below. Review it within seven days. Accept to get a link to pay in full or make a deposit of at least $50.\n\n- aj",
+    "button": "Review new date"
+  },
+  "approved50": {
+    "subject": "Booking approved",
+    "heading": "Booking approved",
+    "body": "Your request is approved. Pay $50 to secure your booking in full. Please use the same email you booked with.\n\n- aj",
+    "button": "Pay $50 in full",
+    "footer": "If Apple Pay is unavailable, open this email’s payment link directly in Safari on a device with Apple Pay set up, or pay by card."
+  },
+  "confirmedFull": {
+    "subject": "Booking confirmed",
+    "heading": "Booking confirmed",
+    "body": "Your booking is secured. You’ve paid in full. Looking forward to working with you!\n\n- aj",
+    "button": "Add to Calendar"
+  },
+  "approved": {
+    "subject": "Booking approved",
+    "heading": "Booking approved",
+    "body": "Your request is approved. To secure your booking, pay a deposit of at least $50 or pay the full {total} upfront. Stripe starts at $50. Edit the amount to pay more, up to {total}. Your payment counts toward the total. Please use the same email you booked with.\n\n- aj",
+    "button": "Pay deposit or full amount",
+    "footer": "If Apple Pay is unavailable, open this email’s payment link directly in Safari on a device with Apple Pay set up, or pay by card."
+  },
+  "confirmedDeposit": {
+    "subject": "Booking confirmed",
+    "heading": "Booking confirmed",
+    "body": "Your booking is secured. Your payment has been applied to the total. Looking forward to working with you!\n\n- aj",
+    "button": "Add to Calendar"
+  }
+}

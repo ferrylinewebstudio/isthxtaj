@@ -45,3 +45,9 @@ The generated listings in index.html come from scripts/sync.py. Edit the source 
 * SoundCloud supplies public Spotlight pins in profile order. The first pin is featured. Exact title matches by isthxtaj? in the Apple data use Apple previews. Other pins use SoundCloud’s Widget API for 30-second clips in the same preview controls. Their meters follow SoundCloud waveform peaks. Apple songs without previews link to Apple Music.
 * The main YouTube channel supplies its latest video, excluding Shorts identified by their URLs. Titles determine the label and short description. Unrecognized titles use “Latest upload”.
 * Check the run log for warnings. If a public source fails, its previous listing stays visible and the other sources can still update. The workflow commits only changed HTML and requests a GitHub Pages rebuild.
+
+## Client booking emails
+
+Worker v5 reads plain text from the public `booking-emails.json` on GitHub Pages. Edit `received` for the initial acknowledgment. Other keys control the two approval amounts, proposed dates, declines, and deposit or full-payment confirmations. Keep the existing field names. Use \n for line breaks and {total} for the formatted price in the approval body. Leave links, markup, personal information and secrets out of this public file.
+
+After a Pages build and cache refresh, new messages use the updated wording. Saved retries keep the original message. Missing or invalid templates fall back to wording bundled with the Worker. Sender, links, booking summaries and payment rules remain server-side.
