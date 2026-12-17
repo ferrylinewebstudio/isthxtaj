@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 }
 #bf .btn, a.btn[href="#book"]{background:#39264d;border:1px solid #9676b4;color:#f6edff}#bf .btn:hover,a.btn[href="#book"]:hover{background:#513570}#bf #ok{background:#20172d;color:#f4effa}
 </style>
-<link rel="stylesheet" href="space.css?v=8">
+<link rel="stylesheet" href="space.css?v=10">
 <link rel="stylesheet" href="booking-motion.css">
 </head>
 <body>
@@ -309,6 +309,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <path d="M319.257,2.459c-.984-.058-1.969-.116-2.953-.174-.467-.027-.934-.051-1.401-.009-.445.041-.904.143-1.347.041-.626-.143-.894.82-.266.964.509.117.994.058,1.506.005.467-.048.932-.035,1.4-.008,1.02.058,2.041.12,3.061.18.643.038.641-.962,0-1Z"/>
   <path d="M308.256,2.307c-.287,0-.573.001-.86.003-.17-.164-.389-.269-.658-.298-.12-.013-.229.039-.316.119-.004-.001-.007-.003-.01-.004-.066-.021-.133-.024-.199-.009-.067.003-.129.023-.186.059-.058.031-.105.074-.14.129-.015.016-.018.039-.03.057-.6.029-1.199.065-1.795.136-.002-.004-.001-.009-.004-.014-.022-.033-.043-.066-.065-.099-.031-.058-.074-.105-.129-.14-.048-.044-.105-.074-.17-.089-.015-.005-.029,0-.044-.002-.021-.238-.203-.478-.485-.511-.099-.011-.198-.005-.297-.013.078-.025.153-.055.233-.075.122-.032.246-.053.37-.074.577.013,1.153.053,1.722.145.314.051.548-.148.606-.388.752.019,1.502.088,2.246.24.628.128.897-.835.266-.964-2.383-.487-4.786-.248-7.166.108-.203-.02-.408-.019-.61.024-.11.023-.211.068-.312.112-.179.013-.358.023-.535.052-.031.005-.062.029-.093.046-.384.045-.767.09-1.151.135-.27.032-.497.207-.5.5-.003.246.232.531.5.5.416-.049.832-.097,1.248-.146.073.11.169.182.295.225.11.038.226.067.343.086-.012.278.16.575.48.532.014-.002.027-.004.041-.005.724.136,1.448.133,2.167-.006-.192.105-.299.352-.242.557.077.28.348.397.615.349,1.073-.193,2.161-.248,3.25-.266.017.005.034.009.051.014.046.035.094.068.158.08.051.01.091,0,.136-.001.038.008.074.023.112.03.066.021.133.024.199.009.039-.002.072-.021.108-.034.003,0,.006,0,.009.001.098.012.177-.016.247-.058.197-.024.393-.052.594-.051.644.001.644-.997,0-1Z"/>
   <path d="M260.302,88.811c-.857-.374-1.584-1.051-2.292-1.648-.371-.313-.736-.632-1.096-.957-.294-.266-.612-.535-.889-.827h0c-.026-.084-.081-.168-.15-.236-.089-.107-.177-.214-.265-.321-.172-.208-.529-.178-.707,0-.206.206-.173.498,0,.707.04.048.08.097.12.145.049.23.289.405.452.559.198.188.398.374.599.558.392.358.79.708,1.195,1.05.392.332.79.656,1.195.973.419.328.843.646,1.334.861.247.108.537.073.684-.179.124-.212.069-.576-.179-.684Z"/>
+</g>
+<g class="intro-shine" aria-hidden="true" pointer-events="none">
+  <defs>
+    <mask id="ink" maskUnits="userSpaceOnUse" x="-2" y="-2" width="350" height="182">
+      <use href="#signature" fill="white"/>
+    </mask>
+    <linearGradient id="silver">
+      <stop stop-color="#e6caff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#f5dfff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="white"/>
+      <stop offset=".56" stop-color="white"/>
+      <stop offset=".68" stop-color="#ffeaff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ead3ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="spark-light">
+      <stop stop-color="white" stop-opacity=".92"/>
+      <stop offset=".23" stop-color="#e9c7ff" stop-opacity=".44"/>
+      <stop offset=".62" stop-color="#d6b3ff" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#c99aff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="flare" fill="white" d="M0 -19 C1 -3 2 -1 16 0 C2 1 1 3 0 19 C-1 3 -2 1 -16 0 C-2 -1 -1 -3 0 -19Z"/>
+  </defs>
+  <g mask="url(#ink)">
+    <g class="glare">
+      <rect x="-54" width="108" height="184" y="-3" fill="url(#silver)" transform="skewX(-16)"/>
+    </g>
+  </g>
+  <g transform="translate(335 5)">
+    <g class="twinkle">
+      <circle r="23" fill="url(#spark-light)"/>
+      <use href="#flare" transform="rotate(45) scale(.55)" opacity=".76"/>
+      <use href="#flare"/>
+    </g>
+    <g fill="#f8ecff" class="dust">
+      <circle r="1.3" style="--drift:translate(-22px,-11px)"/>
+      <circle r="1" style="--drift:translate(6px,-17px)"/>
+      <circle r="1.4" style="--drift:translate(20px,10px)"/>
+      <circle r=".9" style="--drift:translate(-8px,25px)"/>
+      <circle r="1.2" style="--drift:translate(-25px,8px)"/>
+      <circle r="1" style="--drift:translate(17px,-8px)"/>
+    </g>
+  </g>
 </g></svg></h1>
     <div class="intro">
       <div class="location">New York</div>
