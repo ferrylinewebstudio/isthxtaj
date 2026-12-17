@@ -36,7 +36,7 @@ function render(b){
    if(b.calendarPending){
      add('p','Booking confirmed. Calendar sync pending.');
      button('Retry calendar sync',()=>run('calendar'),'light');
-   }else if(b.calendarSaved)add('p','Saved to isthxtaj? Bookings');
+   }else if(b.calendarSaved)add('p','Saved to isthxtaj? bookings');
    if(!b.calendarSaved)button('Check iCloud connection',()=>run('checkCalendar'),'light');
  }
  if(b.outbox){add('p','Email delivery pending.');if(owner)button('Retry email',()=>run('retry'));return}
