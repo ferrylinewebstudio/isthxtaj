@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 }
 #bf .btn, a.btn[href="#book"]{background:#39264d;border:1px solid #9676b4;color:#f6edff}#bf .btn:hover,a.btn[href="#book"]:hover{background:#513570}#bf #ok{background:#20172d;color:#f4effa}
 </style>
-<link rel="stylesheet" href="space.css?v=10">
+<link rel="stylesheet" href="space.css?v=11">
 <link rel="stylesheet" href="booking-motion.css">
 </head>
 <body>
@@ -329,7 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <stop offset=".62" stop-color="#d6b3ff" stop-opacity=".11"/>
       <stop offset="1" stop-color="#c99aff" stop-opacity="0"/>
     </radialGradient>
-    <path id="flare" fill="white" d="M0 -19 C1 -3 2 -1 16 0 C2 1 1 3 0 19 C-1 3 -2 1 -16 0 C-2 -1 -1 -3 0 -19Z"/>
+    <path id="flare" fill="white" d="M0 -20 Q.7 -3 2 0 Q.7 3 0 20 Q-.7 3 -2 0 Q-.7 -3 0 -20Z"/>
   </defs>
   <g mask="url(#ink)">
     <g class="glare">
@@ -339,7 +339,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <g transform="translate(335 5)">
     <g class="twinkle">
       <circle r="23" fill="url(#spark-light)"/>
-      <use href="#flare" transform="rotate(45) scale(.55)" opacity=".76"/>
+      <use href="#flare" transform="rotate(60) scale(.74)"/>
+      <use href="#flare" transform="rotate(-60) scale(.74)"/>
+      <circle r="2.6" fill="white"/>
       <use href="#flare"/>
     </g>
     <g fill="#f8ecff" class="dust">

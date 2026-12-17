@@ -2,8 +2,8 @@
   "received": {
     "subject": "Booking Request Received",
     "heading": "Request received",
-    "body": "Thanks for submitting your booking request! I'll review your requested date and time and get back to you shortly to confirm availability. No deposit is required until your request is approved.\n\n- aj",
-    "footer": "After approval, you can pay in full or put down at least $50 toward your total."
+    "body": "Yo yo, appreciate you booking with me. Just confirming your date & time, shouldn't take too long. Once it's confirmed, you'll get a link to pay the deposit. Much love 🙏🏽",
+    "footer": ""
   },
   "declined": {
     "subject": "Booking update",

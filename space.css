@@ -106,20 +106,18 @@ header{backdrop-filter:none;background:#0b0812fa}
 @media(prefers-reduced-motion:no-preference){
  .intro-shine{display:inline}
  .glare{animation:polish 2s .55s cubic-bezier(.36,.1,.54,.95) both}
- .twinkle{animation:glint 1.14s 1.69s both}
- .dust circle{animation:disperse .89s 2.26s ease-out both}
- .dust circle:nth-child(even){animation-delay:2.37s}
+ .twinkle{animation:glint .92s 1.69s ease-in-out both}
+ .dust circle{animation:disperse .89s 2.08s ease-out both}
+ .dust circle:nth-child(even){animation-delay:2.15s}
 }
 @keyframes polish{
  from{transform:translateX(-60px)}
  to{transform:translateX(452px)}
 }
 @keyframes glint{
- 0%{opacity:0;transform:rotate(-22deg) scale(0)}
- 28%{opacity:1;transform:rotate(0deg) scale(1.15)}
- 49%{opacity:.8;transform:rotate(15deg) scale(.48)}
- 68%{opacity:1;transform:rotate(26deg) scale(.9)}
- 100%{opacity:0;transform:rotate(55deg) scale(0)}
+ 0%{opacity:0;transform:rotate(-18deg) scale(0)}
+ 38%{opacity:1;transform:rotate(0deg) scale(1.1)}
+ 100%{opacity:0;transform:rotate(20deg) scale(0)}
 }
 @keyframes disperse{
  0%{transform:scale(.2);opacity:0}
