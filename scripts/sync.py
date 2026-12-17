@@ -103,15 +103,22 @@ def playlist(url):
 
 
 def soundcloud():
-    page=get(SC+'/tracks')
-    items=re.findall(r'<a itemprop="url" href="/isthatreallyaj/([\w-]+)">([^<]+)</a>.*?<time[^>]*>([^<]+)',page,re.S)
-    if not items:
-        raise ValueError('No SoundCloud tracks')
+    # Read the profile's public web client settings on each run. Pins are already ordered.
+    data=json.JSONDecoder().raw_decode(get(SC).split('window.__sc_hydration = ',1)[1])[0]
+    profile={item['hydratable']:item['data'] for item in data}
+    user=int(profile['user']['id'])
+    client=profile['apiClient']['id']
+    pins=json.loads(get(f'https://api-v2.soundcloud.com/users/{user}/spotlight?client_id={client}'))['collection']
+    if not isinstance(pins,list):
+        raise ValueError('Invalid SoundCloud Spotlight')
     result={}
-    for slug,name,_ in sorted(items,key=lambda x:x[2],reverse=True)[:6]:
-        url=SC+'/'+slug
-        art=meta(get(url),'og:image')[0]
-        result['sc-'+slug]=dict(n=html.unescape(name),a='isthxtaj?',art=art,url=url,src='')
+    for pin in pins:
+        url=pin['permalink_url']
+        if not re.fullmatch(re.escape(SC)+r'/(?:sets/)?[\w-]+',url):
+            raise ValueError('Unexpected Spotlight URL')
+        slug=url[len(SC)+1:]
+        art=pin.get('artwork_url') or pin['user']['avatar_url']
+        result['sc-'+slug]=dict(n=pin['title'],a='isthxtaj?',art=art.replace('-large.', '-t500x500.'),url=url,src='')
     return result
 
 
@@ -138,7 +145,7 @@ def feature_sc(page,tid,track):
     page=replace_one(page,r'(data-l="sc" data-i="0" data-id=")[^"]+(")',tid)
     page=replace_one(page,r'(data-i="0" data-id="sc-[^"]+"><img src=")[^"]+" alt="[^"]*(" loading=)',html.escape(track['art'])+'" alt="'+name+' artwork')
     page=replace_one(page,r'(class="go scp" aria-label="Play )[^"]*(")',name)
-    page=replace_one(page,r'(<div class="eyebrow">Latest upload</div><h3>)[^<]*(</h3><p class="lead">Tap to listen)',name)
+    page=replace_one(page,r'(<div class="eyebrow">Spotlight</div><h3>)[^<]*(</h3><p class="lead">Tap to listen)',name)
     return replace_one(page,r'(<a class="btn sm" href="https://soundcloud.com/isthatreallyaj/)[^"]+(")',tid[3:])
 
 
@@ -167,8 +174,9 @@ def run():
                 lists[source]=list(map(int,items))
             else:
                 items=soundcloud()
-                first=next(iter(items))
-                page=feature_sc(page,first,items[first])
+                if items:
+                    first=next(iter(items))
+                    page=feature_sc(page,first,items[first])
                 db.update(items)
                 lists[source]=list(items)
             print('Updated',source,len(lists.get(source,[])) if source!='youtube' else '')
@@ -178,7 +186,7 @@ def run():
     db={str(i):db[str(i)] for ids in lists.values() for i in ids}
     for key,t in db.items():
         if key.startswith('sc-'):
-            match=next((i for i,v in db.items() if i.isdigit() and v['a'].casefold()=='isthxtaj?' and v['n'].casefold()==t['n'].casefold()),None)
+            match=next((i for i,v in db.items() if not key.startswith('sc-sets/') and i.isdigit() and v['a'].casefold()=='isthxtaj?' and v['n'].casefold()==t['n'].casefold()),None)
             t['apple']=match
             t['src']=db[match]['src'] if match else ''
     def encode(obj):
