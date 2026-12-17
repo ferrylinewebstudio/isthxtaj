@@ -2,7 +2,7 @@
   "received": {
     "subject": "Booking Request Received",
     "heading": "Request received",
-    "body": "Yo yo, appreciate you booking with me. Just confirming your date & time, shouldn't take too long. Once it's confirmed, you'll get a link to pay the deposit. Much love 🙏🏽",
+    "body": "Yo yo, appreciate you booking with me. Just confirming your date & time, shouldn't take too long. Once it's confirmed, you'll get a link to pay the deposit.\n\nMuch love 🙏🏽,\n\n- aj",
     "footer": ""
   },
   "declined": {
@@ -27,7 +27,7 @@
   "confirmedFull": {
     "subject": "Booking confirmed",
     "heading": "Booking confirmed",
-    "body": "Your booking is secured. You’ve paid in full. Looking forward to working with you!\n\n- aj",
+    "body": "Just locked us in & you're paid in full. Looking forward to making some good music 🤙🏽\n\nMuch love 🙏🏽,\n\n- aj",
     "button": "Add to Calendar"
   },
   "approved": {
@@ -40,7 +40,7 @@
   "confirmedDeposit": {
     "subject": "Booking confirmed",
     "heading": "Booking confirmed",
-    "body": "Your booking is secured. Your payment has been applied to the total. Looking forward to working with you!\n\n- aj",
+    "body": "Just locked us in and applied your deposit to the total. Looking forward to making some good music 🤙🏽\n\nMuch love 🙏🏽,\n\n- aj",
     "button": "Add to Calendar"
   }
 }
