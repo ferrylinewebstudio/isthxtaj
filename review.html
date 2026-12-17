@@ -24,7 +24,7 @@ async function run(action,values={}){
   const response=await fetch('https://isthxtaj-booking.isthxtaj.workers.dev/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,ref,token,password,rev:current?.rev,...values})});
   const data=await response.json();
   if(!response.ok)throw Error(data.error||'Unable to load. Please try again.');
-  current=data;render(data);statusBox.textContent=action==='view'?'':'Response saved.';
+  current=data;render(data);statusBox.textContent=data.calendarMessage||(action==='calendar'?(data.calendarSaved?'Added to iCloud.':'Calendar sync still pending.') : action==='view'?'':'Response saved.');
  }catch(e){statusBox.textContent=e.message+' Reopen the email link to check the latest status.'}
  finally{busy=false;panel.inert=false}
 }
@@ -32,6 +32,13 @@ function render(b){
  panel.replaceChildren();el('title').textContent=owner?b.artist+' · '+b.state:'Your booking · '+b.state;
  add('p',[b.type,b.date,b.time?b.time+' ET':'Deadline',b.hours].filter(Boolean).join('  ·  '));
  if(owner){add('p',b.email);let d=add('details','');const s=document.createElement('summary');s.textContent='Original request';d.append(s);const p=document.createElement('pre');p.textContent=b.details;d.append(p)}
+ if(owner&&b.calendarEnabled){
+   if(b.calendarPending){
+     add('p','Booking confirmed. Calendar sync pending.');
+     button('Retry calendar sync',()=>run('calendar'),'light');
+   }else if(b.calendarSaved)add('p','Saved to isthxtaj? Bookings');
+   if(!b.calendarSaved)button('Check iCloud connection',()=>run('checkCalendar'),'light');
+ }
  if(b.outbox){add('p','Email delivery pending.');if(owner)button('Retry email',()=>run('retry'));return}
  if(!owner){
   add('p','Estimated total $'+b.total+' · Minimum deposit $50');
