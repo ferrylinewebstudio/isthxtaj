@@ -563,7 +563,7 @@ function soundCloudAPI(){
 function stopWidget(){
   if(!sc)return;
   const old=sc;sc=null;
-  clearTimeout(old.timeout);
+  clearTimeout(old.timeout);clearTimeout(old.retry);
   old.frame?.remove();
   pl.removeAttribute('aria-busy');
   updateControls(false);
@@ -588,7 +588,7 @@ async function startWidget(){
     if(sc!==state)return;
     const frame=state.frame=document.createElement('iframe');
     frame.hidden=true;frame.allow='autoplay';frame.title='SoundCloud audio';
-    frame.src='https://w.soundcloud.com/player/?'+new URLSearchParams({url:t.url,auto_play:'true',single_active:'true'});
+    frame.src='https://w.soundcloud.com/player/?'+new URLSearchParams({url:t.url,auto_play:'false',single_active:'true'});
     document.body.append(frame);
     const w=state.widget=Widget(frame);
     const bind=(event,fn)=>w.bind(Widget.Events[event],data=>{if(sc===state)fn(data)});
@@ -596,17 +596,24 @@ async function startWidget(){
       clearTimeout(state.timeout);
       state.ready=true;
       pl.removeAttribute('aria-busy');
-      if(!state.playing)updateControls(false);
+      // Some mobile browsers require a second gesture to start an embed.
+      state.retry=setTimeout(()=>{
+        if(sc===state&&!state.playing)updateControls(false);
+      },1500);
       w.getDuration(ms=>state.duration=ms);
       w.getCurrentSound(sound=>{
         if(!sound?.waveform_url?.startsWith('https://wave.sndcdn.com/'))return;
-        fetch(sound.waveform_url).then(r=>r.json()).then(data=>state.wave=data).catch(()=>{});
+        fetch(sound.waveform_url).then(r=>r.json()).then(data=>{
+          if(data.height>0&&data.samples?.length)state.wave=data;
+        }).catch(()=>{});
       });
       if(state.wanted)w.play();
     });
-    bind('PLAY',()=>{if(!state.wanted){w.pause();return}state.playing=true;updateControls(true)});
-    bind('PAUSE',()=>{state.playing=false;updateControls(false)});
+    bind('PLAY',()=>{if(!state.wanted){w.pause();return}clearTimeout(state.retry);state.playing=true;state.tick=performance.now();updateControls(true)});
+    bind('PAUSE',()=>{state.playing=false;state.tick=null;updateControls(false)});
     bind('PLAY_PROGRESS',data=>{
+      if(!Number.isFinite(data.currentPosition))return;
+      if(data.currentPosition!==state.position)state.tick=performance.now();
       state.position=data.currentPosition;
       const length=Math.min(30000,state.duration||30000);
       pf.style.width=Math.min(100,100*state.position/length)+'%';
@@ -742,15 +749,26 @@ const starLevels=new Float32Array(32);
     frame=requestAnimationFrame(draw);
     if(now-last<32)return;
     last=now;
+    if(!sc&&!an)return sync();
     if(!sc)an.getByteFrequencyData(freq);
     // Cross-origin embeds expose waveform peaks, not FFT bins.
     const wave=sc?.wave;
-    const sample=wave&&sc.duration?Math.floor(sc.position*wave.samples.length/sc.duration):0;
+    // Center the current peak. Both sides trace the preceding 600ms.
+    // Interpolate between widget updates, then go quiet during buffering.
+    const age=sc?.tick==null?Infinity:Math.max(0,now-sc.tick);
+    const position=wave&&sc.duration&&age<400?sc.position+age:-1;
     let band=0;
     for(const bar of bars){
       let max=0;
       if(!sc)for(let i=bar.start;i<bar.end;i++)max=Math.max(max,freq[i]);
-      const target=sc?(wave?(wave.samples[sample+band++]||0)/wave.height:0):au.readyState>=2?(max/255)**2.5:0;
+      let target=0;
+      if(sc){
+        const delay=Math.floor(Math.abs(band++-(bands-1)/2))*40;
+        if(position>=delay){
+          const index=Math.floor((position-delay)*wave.samples.length/sc.duration);
+          target=Math.min(1,(wave.samples[index]||0)/wave.height)**2;
+        }
+      }else if(au.readyState>=2)target=(max/255)**2.5;
       bar.level+=(target-bar.level)*(target>bar.level ? .65 : .2);
       bar.peak=Math.max(bar.level,bar.peak-.025);
       if(!onScreen)continue;
